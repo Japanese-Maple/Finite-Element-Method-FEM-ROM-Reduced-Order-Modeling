@@ -74,20 +74,111 @@
 \usepackage{amsmath}
 \allowdisplaybreaks
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% JKU COVER PAGE FONTS -- paste into the preamble (before \begin{document})
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{iftex}
+\ifPDFTeX
+  % pdfLaTeX fallback: plain sans-serif (Public Sans needs XeLaTeX/LuaLaTeX)
+  \newcommand{\jkucoverfont}[1]{{\sffamily #1}}
+  \newcommand{\jkucoverblack}{\bfseries}
+  \newcommand{\jkucoverbold}{\bfseries}
+\else
+  \usepackage{fontspec}
+  \newfontfamily\jkusf{PublicSans}[Path=./fonts/, Extension=.ttf,
+    UprightFont=*-Regular, BoldFont=*-Bold]
+  \newfontfamily\jkusfblack{PublicSans}[Path=./fonts/, Extension=.ttf,
+    UprightFont=*-ExtraBold, BoldFont=*-Black]
+  \newcommand{\jkucoverfont}[1]{{\jkusf #1}}
+  \newcommand{\jkucoverblack}{\jkusfblack}
+  \newcommand{\jkucoverbold}{\bfseries}
+\fi
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
 \begin{document}
 
 
-\maketitle % Generates the title section
+% \maketitle % Generates the title section
 
-\begin{abstract}
+% \begin{abstract}
+% This thesis presents a finite element framework for the numerical simulation of parameterized incompressible Stokes flows together with a reduced-order modeling approach for efficient many-query computations. A stable mixed finite element discretization is employed to accurately resolve the coupled velocity and pressure fields while satisfying the incompressibility constraint. Based on the resulting full-order model, a reduced-order model is constructed using Proper Orthogonal Decomposition, enabling efficient approximation of the solution over varying parameter values. The proposed methodology is validated through numerical experiments, demonstrating that the reduced model achieves substantial computational savings while maintaining high accuracy with respect to the full-order simulations.
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.91\linewidth]{K!.jpeg}
+% \end{figure}
+
+% \end{abstract}
+
+
+\begin{titlepage}
+\thispagestyle{empty}
+\pagecolor{white}
+\begin{tikzpicture}[remember picture, overlay, every node/.style={inner sep=0mm, outer sep=0mm, text=black}]
+
+  % ---- JKU logo (top right)
+  \node[anchor=north west] at ($(current page.north east) - (67.9mm, 15mm)$)
+    {\includegraphics[height=25mm]{logos/jku_en_black.pdf}};
+
+  % ---- K logo (left, 110 mm above bottom edge)
+  \node[anchor=south west] (K) at ($(current page.south west) + (25mm, 110mm)$)
+    {\includegraphics[width=44mm]{logos/jku_k_black.pdf}};
+
+  % ---- Title (above the K)
+  \node[anchor=south west, text width=117mm, align=left] at ($(K.north west) + (0mm, 3mm)$)
+    {\jkucoverfont{\jkucoverblack\fontsize{28pt}{32.2pt}\selectfont
+     \hyphenpenalty=10000\exhyphenpenalty=10000
+     Finite Element and Reduced-Order Modeling of Parameterized Stokes Flows\par}};
+
+  % ---- Degree block (below the K)
+  \node[anchor=north west, text width=117mm, align=left] at ($(K.south west) - (0mm, 8mm)$)
+    {\jkucoverfont{%
+      {\fontsize{14pt}{16.8pt}\selectfont Bachelor's Thesis\par}\vspace{6pt}
+      {\fontsize{11pt}{13.2pt}\selectfont to confer the academic degree of\par}\vspace{6pt}
+      {\fontsize{14pt}{16.8pt}\selectfont Bachelor of Science\par}\vspace{6pt}
+      {\fontsize{11pt}{13.2pt}\selectfont in the Bachelor's Program\par}\vspace{6pt}
+      {\fontsize{14pt}{16.8pt}\selectfont Artificial Intelligence\par}}};
+
+  % ---- Author / institute / supervisor / date (right column)
+  \node[anchor=north west, text width=40mm, align=left] at ($(current page.north east) - (55mm, 60mm)$)
+    {\jkucoverfont{\fontsize{9pt}{11pt}\selectfont
+      Author\par
+      {\jkucoverbold Oleksandr Samoliuk}\par 12425207\par
+      \vspace{11pt}
+      Submission\par
+      {\jkucoverbold Institute of Numerical Mathematics}\par         
+      \vspace{11pt}
+      Thesis Supervisor\par
+      {\jkucoverbold Dr.\ Stefan Takacs}\par
+      \vspace{11pt}
+      November 2026\par}};
+
+  % ---- Imprint (bottom right)
+  \node[anchor=north west, text width=40mm, align=left] at ($(current page.south east) - (55mm, -35mm)$)
+    {\jkucoverfont{\fontsize{8pt}{11pt}\selectfont
+      {\jkucoverblack\fontsize{9pt}{11pt}\selectfont JOHANNES KEPLER\par UNIVERSITY LINZ\par}
+      Altenberger Stra{\ss}e 69\par 4040 Linz, Austria\par jku.at\par}};
+\end{tikzpicture}
+\end{titlepage}
+
+\newpage
+\thispagestyle{plain}
+\begin{center}
+  {\Large\bfseries Abstract}
+\end{center}
+\vspace{1em}
+
+\begin{quote}
 This thesis presents a finite element framework for the numerical simulation of parameterized incompressible Stokes flows together with a reduced-order modeling approach for efficient many-query computations. A stable mixed finite element discretization is employed to accurately resolve the coupled velocity and pressure fields while satisfying the incompressibility constraint. Based on the resulting full-order model, a reduced-order model is constructed using Proper Orthogonal Decomposition, enabling efficient approximation of the solution over varying parameter values. The proposed methodology is validated through numerical experiments, demonstrating that the reduced model achieves substantial computational savings while maintaining high accuracy with respect to the full-order simulations.
+\end{quote}
 
+\vfill
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.91\linewidth]{K!.jpeg}
+  \centering
+  \includegraphics[width=0.91\linewidth]{K!.jpeg}
 \end{figure}
-
-\end{abstract}
 
 \newpage
 \tableofcontents % Automatically generates a numbered list of sections
@@ -95,128 +186,147 @@ This thesis presents a finite element framework for the numerical simulation of 
 \newpage
 \normalsize
 
+\section{Introduction to the Stokes equations and the Finite Element Method}
 
-\section{Introduction to Stokes Equations and Finite Element Method}
-
-\subsection{Origin and Derivation}
-The motion of an incompressible viscous fluid is governed by the Navier--Stokes equations,
-
-\[
-\begin{cases}
-\dfrac{\partial \mathbf{u}}{\partial t} + (\mathbf{u} \cdot \nabla)\mathbf{u} = -\dfrac{1}{\rho} \nabla p + \nu \nabla^2 \mathbf{u} + \mathbf{f}\\[0.8em]
-\nabla \cdot \mathbf{u} = 0
-\end{cases}
-\]
-
-where 
+\subsection{Mathematical Model}
+Let $\Omega \subset \mathbb{R}^d$, $d=2,3$, be a bounded computational domain and $[0,T]$ be a time interval of interest. The motion of an incompressible viscous fluid through the computational domain $\Omega$ is governed by the Navier--Stokes equations (see \cite{nsbook}). Its formulation relies on the continuum hypothesis, so quantities like density, velocity and pressure are well-defined continuous fields. As material model, a Newtonian fluid is assumed, so the viscous stress is proportional to the strain. These model assumptions lead to the Navier--Stokes equations which read as follows: Find $\mathbf{u}$ and $p$ satisfying
+\begin{align}
+\frac{\partial \mathbf{u}}{\partial t} + (\mathbf{u}\cdot\nabla)\mathbf{u} &= -\frac{1}{\rho}\nabla p + \nu \Delta \mathbf{u} + \mathbf{f}, \\
+\nabla\cdot\mathbf{u} &= 0,
+\end{align}
+and appropriate boundary conditions, where
 \begin{itemize}
-    \item $\mathbf{u}$ is the velocity,
-    \item $p$ the pressure,
-    \item $\rho$ the density,
-    \item $\nu=\frac{\mu}{\rho}$ the kinematic viscosity,
-    \item $\mathbf{f}$ external body forces.
-\end{itemize}   
-When viscous forces dominate inertial effects, i.e.\ at a low Reynolds number,
-
-\[
-\mathrm{Re}=\frac{\rho U L}{\mu}\ll1,
-\]
-
-with $U$ and $L$ a characteristic velocity and length, the flow is called \textit{Stokes} or \textit{creeping flow}. 
-Dropping the time derivative and the convective term, and rescaling the pressure by the density with 
-$\mathbf{f}=\mathbf{0}$, yields the linear Stokes system:
-
-\[
-\begin{cases}
--\nu \Delta \mathbf{u} + \nabla p = \mathbf{0}\\
-\nabla \cdot \mathbf{u} = 0
-\end{cases}
-\]
-
-This regime arises for slow motion, high viscosity or very small length scales, e.g.\ in microfluidics, polymer processing, biological transport and slow mantle convection.
-
-\subsection{Continuous and Variational Formulations}
-\subsubsection*{Strong Formulation}
-On a bounded domain $\Omega \subset \mathbb{R}^2$ with boundary $\partial\Omega = \Gamma_D \cup \Gamma_N$, $\Gamma_D \cap \Gamma_N = \emptyset$, we seek the velocity $\mathbf{u}$ and pressure $p$ such that
-
-\[
-\begin{cases}
--\nu \Delta \mathbf{u} + \nabla p = \mathbf{0}
-& \text{in } \Omega, \\[0.3em]
-\nabla \cdot \mathbf{u} = 0
-& \text{in } \Omega, \\[0.3em]
-\mathbf{u} = \mathbf{g}
-& \text{on } \Gamma_D, \\[0.3em]
--p\,\mathbf{n} + \nu (\nabla \mathbf{u})\mathbf{n} = \mathbf{h}
-& \text{on } \Gamma_N.
-\end{cases}
-\]
-
-The mathematical and physical roles of these individual equations are summarized as follows:
-\begin{itemize}
-    \item \textbf{Momentum Balance ($-\nu \Delta \mathbf{u} + \nabla p = \mathbf{0}$):} This represents the conservation of momentum. It dictates a strict equilibrium between the internal viscous shear stresses—scaled by the kinematic viscosity $\nu$—and the driving force generated by the pressure gradient $\nabla p$.
-    \item \textbf{Incompressibility Constraint ($\nabla \cdot \mathbf{u} = 0$):} This serves as the conservation of mass equation for an incompressible fluid. It requires the velocity field to be divergence-free, ensuring that fluid volume is perfectly preserved at every point within the domain.
-    \item \textbf{Dirichlet Boundary Condition ($\mathbf{u} = \mathbf{g}$):} Enforced on the boundary segment $\Gamma_D$, this prescribes the exact fluid velocity. It is commonly used to dictate non-zero flow profiles at fluid inlets or to impose the physical ``no-slip'' condition ($\mathbf{u}=\mathbf{0}$) along stationary solid walls.
-    \item \textbf{Neumann Boundary Condition ($-p\mathbf{n} + \nu (\nabla \mathbf{u})\mathbf{n} = \mathbf{h}$):} Enforced on the boundary segment $\Gamma_N$ with outward unit normal vector $\mathbf{n}$, this specifies the weak normal stress or traction force vector $\mathbf{h}$ acting on the fluid, typically representing free-pressure outlets or open boundaries.
+    \item $\mathbf{u}\colon [0,T]\times\Omega \to \mathbb{R}^d$ is the velocity,
+    \item $p\colon [0,T]\times\Omega \to \mathbb{R}$ is the pressure,
+    \item $\rho \in \mathbb{R}$ is the (given) density,
+    \item $\mu \in \mathbb{R}$ is the (given) dynamic viscosity,
+    \item $\nu = \frac{\mu}{\rho}$ is the kinematic viscosity,
+    \item $\mathbf{f}\colon [0,T]\times\Omega \to \mathbb{R}^d$ are the given external body forces.
 \end{itemize}
+Here, equation (1) models the conservation of momentum (momentum balance): the acceleration of a fluid parcel is balanced by the pressure gradient, the viscous diffusion and the body forces. Equation (2) models the conservation of mass (continuity condition): for an incompressible fluid the velocity field has to be divergence-free, so fluid volume is preserved at every point of the domain.
 
-\subsubsection*{Weak Formulation}
-For the Finite Element Method the system is rewritten in weak form: we multiply by test functions $\mathbf{v}$ and $q$, integrate over $\Omega$, and integrate the viscous term by parts, which lowers the required regularity of $\mathbf{u}$ and lets the Neumann data appear naturally in the boundary integral. Inhomogeneous Dirichlet data are handled by a lifting $\mathbf{u} = \mathbf{u}_h + \mathbf{r}_g$, where $\mathbf{r}_g$ is a known extension of $\mathbf{g}$ and $\mathbf{u}_h \in X$ is the homogeneous unknown ($\mathbf{v}=\mathbf{0}$ on $\Gamma_D$ for all $\mathbf{v}\in X$). This yields
-\begin{equation}
+We observe that the Navier--Stokes equations (1)--(2) are non-linear. Next, we reduce the model to a linear model. When viscous forces dominate the inertial effects, i.e., when the Reynolds number
+\[
+\mathrm{Re} = \frac{\rho U L}{\mu} \ll 1,
+\]
+where $U$ and $L$ are characteristic velocity and length, respectively, the flow can be modelled by the Stokes flow model, which is obtained by omitting the $(\mathbf{u}\cdot\nabla)\mathbf{u}$ term:
+\begin{align*}
+\frac{\partial \mathbf{u}}{\partial t} &= -\frac{1}{\rho}\nabla p + \nu \Delta \mathbf{u} + \mathbf{f},\\
+\nabla\cdot\mathbf{u} &= 0.
+\end{align*}
+Additionally, we assume a steady state and the absence of body forces, so we obtain the following problem (where, as usual, the pressure has been rescaled by the density, $p/\rho \to p$)
+\begin{align}
+-\nu \Delta \mathbf{u} + \nabla p &= \mathbf{0}, \\
+\nabla\cdot\mathbf{u} &= 0,
+\end{align}
+where $\mathbf{u}$ and $p$ are functions defined on $\Omega$ rather than $[0,T]\times\Omega$. Apart from that, if the viscosity $\nu(x) \ge \nu > 0$ is not constant, we have the following formulation instead:
+\[
+\begin{aligned}
+    - div(\nu \nabla \mathbf u) + \nabla p &= f, \\
+    \nabla\cdot\mathbf{u} &= 0.
+\end{aligned}
+\]
+
+Next, we introduce boundary conditions. We assume that the boundary of the computational domain is decomposed into $\Gamma_D$ and $\Gamma_N$ ($\partial\Omega = \Gamma_D \cup \Gamma_N$, $\Gamma_D\cap\Gamma_N = \emptyset$):
+\begin{align}
+\mathbf{u} &= \mathbf{g} \quad \text{on } \Gamma_D, \\
+-p\,\mathbf{n} + \nu (\nabla\mathbf{u})\mathbf{n} &= \mathbf{h} \quad \text{on } \Gamma_N,
+\end{align}
+where $\mathbf{n}$ is the outward unit normal vector.
+
+The \emph{Dirichlet condition} (5) prescribes the velocity itself on $\Gamma_D$. It is used to impose non-zero flow profiles at fluid inlets or the physical ``no-slip'' condition ($\mathbf{g}=\mathbf{0}$) along stationary solid walls. The \emph{Neumann condition} (6) prescribes the normal stress (traction) $\mathbf{h}$ acting on the fluid on $\Gamma_N$; it typically represents free-pressure outlets or open boundaries, and the choice $\mathbf{h}=\mathbf{0}$ corresponds to a traction-free outflow.
+
+\paragraph{Notation.} For a square matrix $\mathbf{M}$, we write $|\mathbf{M}|$ for its determinant, $|\mathbf{M}| := \det\mathbf{M}$. In particular, $|\mathbf{M}|$ is \emph{not} the absolute value of the determinant, so it may be negative. For vectors and sets, $|\cdot|$ keeps its usual meaning (Euclidean norm and measure, respectively).
+
+\subsection{Weak formulation}
+Let $X = \{\mathbf{v}\in H^1(\Omega)^d : \mathbf{v}=\mathbf{0} \text{ on } \Gamma_D\}$ and $Q = L^2(\Omega)$, where $L^2(\Omega)$ and $H^1(\Omega)$ are the standard Lebesgue and Sobolev spaces (see \cite{boffi2013}). Inhomogeneous Dirichlet data are handled by a lifting $\mathbf{u}=\mathbf{u}_0+\mathbf{r}_g$, where $\mathbf{r}_g$ is a known extension of $\mathbf{g}$ and $\mathbf{u}_0\in X$ is the homogeneous unknown. In what follows we write $\mathbf{u}$ instead of $\mathbf{u}_0$ for the unknown in $X$.
+
+We multiply the momentum equation (3) by a test function $\mathbf{v}\in X$, integrate over $\Omega$ and integrate by parts:
+\[
+\int_\Omega \nu\nabla\mathbf{u}:\nabla\mathbf{v}\,d\Omega
+-\int_\Omega p\,(\nabla\cdot\mathbf{v})\,d\Omega
++\int_{\partial\Omega}\bigl(-\nu(\nabla\mathbf{u})\mathbf{n}+p\,\mathbf{n}\bigr)\cdot\mathbf{v}\,d\Gamma = 0 .
+\]
+Since $\mathbf{v}=\mathbf{0}$ on $\Gamma_D$ and, by (6), $-\nu(\nabla\mathbf{u})\mathbf{n}+p\,\mathbf{n} = -\mathbf{h}$ on $\Gamma_N$, the boundary integral reduces to $-\int_{\Gamma_N}\mathbf{h}\cdot\mathbf{v}\,d\Gamma$, and the Neumann data appear naturally. Inserting the lifting and moving the known terms to the right-hand side gives
+\[
+\int_\Omega \nu\nabla\mathbf{u}:\nabla\mathbf{v}\,d\Omega
+-\int_\Omega p\,(\nabla\cdot\mathbf{v})\,d\Omega
+=\int_{\Gamma_N}\mathbf{h}\cdot\mathbf{v}\,d\Gamma-\int_\Omega\nu\nabla\mathbf{r}_g:\nabla\mathbf{v}\,d\Omega
+\qquad\forall\,\mathbf{v}\in X .
+\]
+Similarly, we multiply the continuity equation (4) for $\mathbf{u}_0+\mathbf{r}_g$ by $q\in Q$ and integrate:
+\[
+-\int_\Omega q\,(\nabla\cdot\mathbf{u})\,d\Omega=\int_\Omega q\,(\nabla\cdot\mathbf{r}_g)\,d\Omega
+\qquad\forall\,q\in Q .
+\]
+This can be written as an abstract saddle point formulation. Find $\mathbf{u}\in X$, $p\in Q$ such that
+\begin{align}
 \label{eq:stokes_weak}
-\begin{cases}
-\displaystyle
-\int_{\Omega} \nu \nabla u : \nabla v \, d\Omega
--
-\int_{\Omega} p \, (\nabla \cdot v)\, d\Omega
-=
-\int_{\Gamma_N} h \cdot v \, d\Gamma
--
-\int_{\Omega} \nu \nabla r_g : \nabla v \, d\Omega,
-& \forall v \in X,
-\\[1.2em]
-\displaystyle
--\int_{\Omega} q \, (\nabla \cdot u)\, d\Omega
-=
-\int_{\Omega} q \, (\nabla \cdot r_g)\, d\Omega,
-& \forall q \in Q.
-\end{cases}
+a(\mathbf{u},\mathbf{v}) + b(\mathbf{v},p) &= F(\mathbf{v}) \qquad \forall \mathbf{v}\in X,\\
+b(\mathbf{u},q) &= G(q) \qquad \forall q\in Q,
+\end{align}
+with
+\begin{align*}
+a(\mathbf{u},\mathbf{v}) &= \int_\Omega \nu\nabla\mathbf{u}:\nabla\mathbf{v}\,d\Omega, &
+b(\mathbf{u},q) &= -\int_\Omega q\,(\nabla\cdot\mathbf{u})\,d\Omega,\\
+F(\mathbf{v}) &= \int_{\Gamma_N}\mathbf{h}\cdot\mathbf{v}\,d\Gamma-\int_\Omega\nu\nabla\mathbf{r}_g:\nabla\mathbf{v}\,d\Omega, &
+G(q) &= \int_\Omega q\,(\nabla\cdot\mathbf{r}_g)\,d\Omega .
+\end{align*}
+
+Existence and uniqueness of a solution is guaranteed using Brezzi's theorem. For this purpose, we choose 
+appropriate norms on the spaces $X$ and $Q$:
+\begin{align*}
+\|\mathbf{v}\|_X &:= \Bigl(\int_\Omega |\mathbf{v}|^2 + |\nabla\mathbf{v}|^2\,dx\Bigr)^{1/2},\\
+\|q\|_Q &:= \Bigl(\int_\Omega q^2\,dx\Bigr)^{1/2}.
+\end{align*}
+Since the Dirichlet condition is imposed on a part $\Gamma_D$ of the boundary, the norm $\|\cdot\|_X$ is 
+equivalent on $X$, due to the Poincar\'e--Friedrichs inequality, to the seminorm
+\[
+|\mathbf{v}|_X := \Bigl(\int_\Omega |\nabla\mathbf{v}|^2\,dx\Bigr)^{1/2},
+\]
+which we use in the following.
+
+\begin{theorem}[Brezzi]
+If $X$ and $Q$ are Hilbert spaces and the bilinear forms $a\colon X\times X\to\mathbb{R}$, $b\colon X\times Q\to\mathbb{R}$ are continuous, if the bilinear form $a$ is coercive, i.e., there is a constant $\alpha>0$ such that
+\begin{equation}
+a(\mathbf{u},\mathbf{u}) \ge \alpha\|\mathbf{u}\|_X^2 \qquad \forall\,\mathbf{u}\in X,
 \end{equation}
+and if $b$ satisfies the Ladyzhenskaya--Babu\v{s}ka--Brezzi condition, i.e., there is a constant $\beta>0$ such that
+\begin{equation}
+\label{eq:lbb}
+\inf_{q\in Q\setminus\{0\}}\ \sup_{\mathbf{v}\in X\setminus\{0\}} \frac{b(\mathbf{v},q)}{|\mathbf{v}|_X\,\|q\|_Q} \ge \beta,
+\end{equation}
+then the problem (7)--(8) is uniquely solvable.
+\end{theorem}
+The theorem is also stated in \cite[Theorem~2.2]{quarteroni2016}, together with stability estimates for $\mathbf{u}$ and $p$. For a proof, see Corollary 4.2.1 in \cite{boffi2013}. For the Stokes equation the conditions of this theorem are satisfied, see Chapter 8 in \cite{boffi2013}.
 
 \subsection{Finite Element Discretization}
-\subsubsection*{LBB Stability Condition}
-The weak formulation \eqref{eq:stokes_weak} has a \textit{saddle-point} structure: the pressure acts as a Lagrange 
-multiplier enforcing $\nabla\cdot\mathbf{u}=0$. Hence $X$ and $Q$ cannot be paired arbitrarily, since unstable pairings 
-produce spurious pressure oscillations. Well-posedness requires the \textit{Ladyzhenskaya--Babu\v{s}ka--Brezzi (LBB)} condition,
-
+The problem (7)--(8) has a saddle-point structure. Due to the LBB condition \eqref{eq:lbb}, the spaces $X$ and $Q$ cannot be paired arbitrarily. In order to construct a Finite Element Discretization, one chooses finite dimensional subspaces
 \[
-\exists \beta>0: \quad
-\inf_{q \in Q\setminus\{0\}} \; \sup_{v \in X\setminus\{0\}} \frac{\int_{\Omega}q(\nabla \cdot v)\,d\Omega}{\|v\|_{X}\,\|q\|_{Q}} \ge \beta,
+X_h\subset X \quad\text{and}\quad Q_h\subset Q .
 \]
-
-which must also hold for the discrete spaces $X_h\subset X$, $Q_h\subset Q$ with $\beta$ independent of the mesh size.
-
-In algebraic form, with $\mathbf{u}$ and $\mathbf{p}$ the vectors of velocity and pressure unknowns, it reads
-
-\[
-\exists \beta>0: \quad
-\inf_{\mathbf{p}\neq 0} \; \sup_{\mathbf{u}\neq 0} \frac{\mathbf{p}^T \mathbf{B}\mathbf{u}}{\left(\mathbf{u}^T \mathbf{A}_v \mathbf{u}\right)^{1/2}\left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{1/2}} \ge \beta,
-\]
-
-where $\mathbf{B}=[\mathbf{B}_x\ \mathbf{B}_y]$ is the discrete divergence operator in 2D, 
-$\mathbf{A}_v=\mathrm{diag}(\mathbf{A},\mathbf{A})$ is the velocity matrix built from the stiffness matrix 
-$\mathbf{A}$, and $\mathbf{M}_p$ is the pressure mass matrix. The condition can be verified numerically through the 
-smallest eigenvalue of $\mathbf{M}_p^{-1}\mathbf{B}\mathbf{A}_v^{-1}\mathbf{B}^T$, this will later be discussed in more detail.
+As for the continuous case, these spaces cannot be paired arbitrarily. Again, the LBB condition should hold, so there should be a constant $\beta>0$ (independent of the grid size) such that
+\begin{equation}
+\label{eq:lbb_discrete}
+\inf_{q_h\in Q_h\setminus\{0\}}\ \sup_{\mathbf{v}_h\in X_h\setminus\{0\}} \frac{b(\mathbf{v}_h,q_h)}{|\mathbf{v}_h|_X\,\|q_h\|_Q} \ge \beta .
+\tag{\ref{eq:lbb}a}
+\end{equation}
 
 \subsubsection*{Stable Macro-Element Discretization: The \texorpdfstring{$P_1\text{-iso-}P_1$}{P1-iso-P1} Element}
-The $P_1\text{-iso-}P_1$ element of Bercovier and Pironneau satisfies the LBB condition without higher-order or non-conforming spaces. Both velocity and pressure are piecewise linear, but velocity lives on a fine mesh $\mathcal{T}_h$ obtained by splitting each macro triangle $T^c\in\mathcal T_H$ into four congruent children $T^f_1,\dots,T^f_4$ via its edge midpoints, so $h=H/2$:
+This element is also known as the Bercovier--Pironneau element \cite{bercovier1979} and is valid for the 2D case. Both velocity and pressure are piecewise linear, but velocity lives on a fine mesh $\mathcal{T}_h$ obtained by splitting each macro triangle $T^c\in\mathcal T_H$ into four congruent children $T^f_1,\dots,T^f_4$ via its edge midpoints, so $h=H/2$:
 \begin{align*}
 X_h &= \{ \mathbf{v}_h \in C^0(\overline{\Omega})^2 : \mathbf{v}_h|_{T^f} \in P_1(T^f)^2, \ \forall T^f \in \mathcal{T}_h \}, \\
 Q_h &= \{ q_h \in C^0(\overline{\Omega}) : q_h|_{T^c} \in P_1(T^c), \ \forall T^c \in \mathcal{T}_H \}.
 \end{align*}
-This gives the velocity far more degrees of freedom than the pressure and a stable ratio, with $\beta$ bounded away from zero under refinement, while keeping the low cost of linear shape functions.
+This gives the velocity far more degrees of freedom than the pressure, while keeping the low cost of linear shape functions. In \cite{bercovier1979} it was shown that this choice satisfies \eqref{eq:lbb_discrete}, with $\beta$ bounded away from zero under refinement.
 
-Discretizing \eqref{eq:stokes_weak} on $X_h\times Q_h$ leads to the saddle-point system
+\subsubsection*{Algebraic Formulation}
+The discretized problem is to find $\mathbf{u}_h\in X_h$, $p_h\in Q_h$ such that
+\begin{align*}
+a(\mathbf{u}_h,\mathbf{v}_h) + b(\mathbf{v}_h,p_h) &= F(\mathbf{v}_h) \qquad \forall \mathbf{v}_h\in X_h,\\
+b(\mathbf{u}_h,q_h) &= G(q_h) \qquad \forall q_h\in Q_h.
+\end{align*}
+Expanding $\mathbf{u}_h$ and $p_h$ in the basis functions of $X_h$ and $Q_h$ leads to the saddle-point system
 \[
 \begin{bmatrix}
 \mathbf{A}_v & \mathbf{B}^T\\
@@ -232,6 +342,12 @@ Discretizing \eqref{eq:stokes_weak} on $X_h\times Q_h$ leads to the saddle-point
 \]
 whose zero diagonal block makes the matrix symmetric indefinite. Its assembly is the subject of the following sections.
 
+In algebraic form, with $\mathbf{u}$ and $\mathbf{p}$ the vectors of velocity and pressure unknowns, the condition \eqref{eq:lbb_discrete} reads
+\[
+\inf_{\mathbf{p}\neq 0}\ \sup_{\mathbf{u}\neq 0} \frac{\mathbf{p}^T \mathbf{B}\mathbf{u}}{\left(\mathbf{u}^T \mathbf{A}_v \mathbf{u}\right)^{1/2}\left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{1/2}} \ge \beta,
+\]
+where $\mathbf{B}=[\mathbf{B}_x\ \mathbf{B}_y]$ is the discrete divergence operator in 2D (or $[\mathbf{B}_x\ \mathbf{B}_y\ \mathbf{B}_z]$ in 3D), $\mathbf{A}_v=\mathrm{diag}(\mathbf{A},\mathbf{A})$ is the velocity matrix built from the stiffness matrix $\mathbf{A}$, and $\mathbf{M}_p$ is the pressure mass matrix. The condition can be verified numerically through the smallest eigenvalue of $\mathbf{M}_p^{-1}\mathbf{B}\mathbf{A}_v^{-1}\mathbf{B}^T$, as discussed in more detail later.
+
 \newpage
 \section{Finite Element Discretization and Matrix Assembly}
 
@@ -239,7 +355,7 @@ In this section, we transition from the continuous \textbf{weak formulation} to 
 
 \subsection{Reference Triangle}
 
-To compute integrals efficiently, we map every arbitrary triangle in our mesh onto a standard master element called the reference triangle $\hat{T}$ in local coordinates $(\xi_1, \xi_2)$. Its vertices are fixed at $\hat{\mathbf{x}}_1 = (0,0)$, $\hat{\mathbf{x}}_2 = (1,0)$, and $\hat{\mathbf{x}}_3 = (0,1)$. On this master domain, we define the standard linear Lagrange shape functions $\hat{\phi}_i(\xi_1, \xi_2)$:
+To compute integrals efficiently, we map every arbitrary triangle in our mesh onto a standard reference triangle $\hat{T}$ in local coordinates $(\xi_1, \xi_2)$. Its vertices are fixed at $\hat{\mathbf{x}}_1 = (0,0)$, $\hat{\mathbf{x}}_2 = (1,0)$, and $\hat{\mathbf{x}}_3 = (0,1)$. On this master domain, we define the standard linear Lagrange shape functions $\hat{\phi}_i(\xi_1, \xi_2)$:
 
 
 \begin{tcolorbox}[
@@ -369,18 +485,6 @@ It is also necessary to take a look at the original shape functions' derivatives
         \frac{\partial \hat{\phi} _i}{\partial \xi_1}\\[5pt]
         \frac{\partial \hat{\phi} _i}{\partial \xi_2}
     \end{bmatrix}=\\[10pt]
-    &=\left|\mathbf{X}=
-    \begin{bmatrix}
-        a & b\\
-        c & d
-    \end{bmatrix},\quad
-    \mathbf{X}^{-1}=  \frac{1}{ad-cb}
-    \begin{bmatrix}
-         d & -b \\
-        -c &  a
-    \end{bmatrix}
-    \right| =
-    \\[10pt]
     &= \frac{1}{|\mathbf{J}_T|} 
     \begin{bmatrix}
          y_3 - y_1 & y_1 - y_2 \\
@@ -405,7 +509,7 @@ It is also necessary to take a look at the original shape functions' derivatives
 The stiffness matrix $\mathbf{A}$ is the discrete counterpart of the viscous diffusion term, and it is this operator that carries the physical viscosity $\nu$ into the algebraic system: every velocity degree of freedom is coupled to its neighbors through $\mathbf{A}$, in exactly the same way the continuous Laplacian couples a velocity field to itself through spatial derivatives. As with every operator derived in this chapter, its construction starts directly from the corresponding term in the weak formulation and proceeds by substituting the finite element expansion of the trial and test functions.
 
 \subsubsection*{Weak formulation}
-To determine the discrete operator for the viscous term, we begin with the bilinear form involving the velocity test and trial functions:
+To determine the discrete operator for the viscous term, we begin with the bilinear form involving the velocity trial function $\mathbf{u}$ and test function $\mathbf{v}$. From now on, both are functions of the discrete space $X_h$, i.e.\ the finite element approximation (the homogeneous part of the solution, in the notation of Section~1.2):
 
 \begin{tcolorbox}[
     colframe=ForestGreen, 
@@ -413,70 +517,63 @@ To determine the discrete operator for the viscous term, we begin with the bilin
     sharp corners
 ]
 \begin{center}
-   $\displaystyle \int_{\Omega} \nu \nabla u : \nabla v \, d\Omega$ 
+   $\displaystyle a(\mathbf{u},\mathbf{v}) = \int_{\Omega} \nu \nabla \mathbf{u} : \nabla \mathbf{v} \, d\Omega$ 
 \end{center}
 \end{tcolorbox}
 
-\[
-\begin{aligned}    
-\displaystyle
-\int_{\Omega} \nu \nabla \mathbf{u}(x,y) : \nabla \mathbf{v}(x,y)  \, d\Omega &= 
-\left|\begin{array}{c}
-   \mathbf{u}(x,y) =\begin{bmatrix}
-       u_x(x,y) \\
-       u_y(x,y) 
-   \end{bmatrix}
-   \\[17pt]
-   \mathbf{v}(x,y) =\begin{bmatrix}
-       v_x(x,y) \\
-       v_y(x,y) 
-   \end{bmatrix}
-\end{array}\right|
-=\int_{\Omega} \nu \left(\nabla u_x \cdot \nabla v_x + \nabla u_y \cdot \nabla v_y \right) \, d\Omega= \\[10pt]
-&= \int_{\Omega} \nu \nabla u_x \cdot \nabla v_x \, d\Omega +\int_{\Omega} \nu \nabla u_y \cdot \nabla v_y \, d\Omega 
-= \left|\begin{array}{c}
-u_x(x,y) \approx \displaystyle\sum_{i=1}^{N_v}u^x_i\phi_i(x,y) \\[17pt]
-u_y(x,y) \approx \displaystyle\sum_{i=1}^{N_v}u^y_i\phi_i(x,y) 
-\end{array} \right|= \\[10pt]
-&=\int_{\Omega} \nu \nabla \left(\sum_{i=1}^{N_v}u^x_i\phi_i \right) \cdot \nabla v_x \, d\Omega +\int_{\Omega} \nu \nabla \left(\sum_{i=1}^{N_v}u^y_i\phi_i \right) \cdot \nabla v_y \, d\Omega= \\[10pt]
-&= \left[\sum_{i=1}^{N_v}u^x_i \cdot \int_{\Omega} \nu \nabla \phi_i \cdot \nabla v_x \, d\Omega\right] + 
-\left[\sum_{i=1}^{N_v}u^y_i \cdot \int_{\Omega} \nu \nabla \phi_i \cdot \nabla v_y \, d\Omega\right] = \\[10pt]
-&=\left|\substack{\displaystyle\text{We now set $v_x(x,y) = \phi_j(x,y)$} \\ \displaystyle\text{and $v_y(x,y) = \phi_j(x,y)$}}\right|=\\[10pt]
-&=\left[\sum_{i=1}^{N_v}u^x_i \cdot \int_{\Omega} \nu \nabla \phi_i \cdot \nabla \phi_j \, d\Omega\right] + 
-\left[\sum_{i=1}^{N_v}u^y_i \cdot \int_{\Omega} \nu \nabla \phi_i \cdot \nabla \phi_j \, d\Omega\right]=\\[10pt]
-&=\sum_{i=1}^{N_v}A_{ji} u^x_i  + 
-\sum_{i=1}^{N_v}A_{ji} u^y_i 
-= \mathbf{A}^T \mathbf{u}_x + \mathbf{A}^T \mathbf{u}_y 
-= \left|\mathbf{A}=\mathbf{A}^T\right| = \\[10pt]
-&= \mathbf{A} \mathbf{u}_x + \mathbf{A} \mathbf{u}_y
-=\left[ \begin{array}{cc}
-    \mathbf{A} & \mathbf{A}
-\end{array}\right] 
-\begin{bmatrix}
-    \mathbf{u}_x\\
-    \mathbf{u}_y
-\end{bmatrix}
-\end{aligned}
-\]
-
-\vspace{1.5em}
-\subsubsection*{Local Matrix}
-
-Now using the derived coordinate transformation, performed with the help of the Jacobian, we can calculate the local matrix $\mathbf{A}^{loc} \in \mathbb{R}^{3\times3}$
+Let $\mathbf{u} = \begin{bmatrix} u_x \\ u_y \end{bmatrix}$ and $\mathbf{v} = \begin{bmatrix} v_x \\ v_y \end{bmatrix}$. We then have
 
 \[
 \begin{aligned}
-    \mathbf{A}_{ij} &= 
-    \int_{\Omega} \nu \nabla \phi_i(x,y) \cdot \nabla \phi_j(x,y) \, d\Omega \\[10pt] 
-    \mathbf{A}^{loc}_{ij} &=\left|
-    \begin{array}{c}
-         \nabla \phi(x,y) = \mathbf{J}_T^{-T}\nabla \hat{\phi}(\xi_1,\xi_2)\\
-         d\Omega = dxdy=\left|\mathbf{J}_T\right|d\xi_1d\xi_2
-    \end{array}
-    \right| = \\[10pt]
+a(\mathbf{u},\mathbf{v})
+&= \int_{\Omega} \nu \nabla \mathbf{u}(x,y) : \nabla \mathbf{v}(x,y) \, d\Omega =\\[6pt]
+&= \int_{\Omega} \nu \nabla u_x(x,y) \cdot \nabla v_x(x,y) \, d\Omega
+ + \int_{\Omega} \nu \nabla u_y(x,y) \cdot \nabla v_y(x,y) \, d\Omega .
+\end{aligned}
+\]
+
+Using the expansions $u_x = \sum_{j=1}^{N_v} u^x_j \phi_j(x,y)$, $u_y = \sum_{j=1}^{N_v} u^y_j \phi_j(x,y)$, $v_x = \sum_{i=1}^{N_v} v^x_i \phi_i(x,y)$, $v_y = \sum_{i=1}^{N_v} v^y_i \phi_i(x,y)$ with the corresponding coefficient vectors $\mathbf{u}^x = (u^x_1,\dots,u^x_{N_v})^T$, $\mathbf{u}^y = (u^y_1,\dots,u^y_{N_v})^T$, $\mathbf{v}^x = (v^x_1,\dots,v^x_{N_v})^T$, $\mathbf{v}^y = (v^y_1,\dots,v^y_{N_v})^T$, we have
+
+\[
+\begin{aligned}
+a(\mathbf{u},\mathbf{v})
+&= \int_{\Omega} \nu \nabla \Bigl(\sum_{j=1}^{N_v} u^x_j \phi_j\Bigr) \cdot \nabla \Bigl(\sum_{i=1}^{N_v} v^x_i \phi_i\Bigr) d\Omega 
+ + \int_{\Omega} \nu \nabla \Bigl(\sum_{j=1}^{N_v} u^y_j \phi_j\Bigr) \cdot \nabla \Bigl(\sum_{i=1}^{N_v} v^y_i \phi_i\Bigr) d\Omega = \\[10pt]
+&= \sum_{i=1}^{N_v}\sum_{j=1}^{N_v} v^x_i \,
+   \underbrace{\int_{\Omega} \nu \nabla \phi_j \cdot \nabla \phi_i \, d\Omega}_{=:\,A_{ij}} \, u^x_j
+ + \sum_{i=1}^{N_v}\sum_{j=1}^{N_v} v^y_i \, A_{ij} \, u^y_j = \\[10pt]
+&= (\mathbf{v}^x)^T \mathbf{A}\, \mathbf{u}^x + (\mathbf{v}^y)^T \mathbf{A}\, \mathbf{u}^y = \\[10pt]
+&= \begin{bmatrix} \mathbf{v}^x \\ \mathbf{v}^y \end{bmatrix}^T
+   \begin{bmatrix} \mathbf{A} & \mathbf{0} \\ \mathbf{0} & \mathbf{A} \end{bmatrix}
+   \begin{bmatrix} \mathbf{u}^x \\ \mathbf{u}^y \end{bmatrix}
+ = \mathbf{v}^T \mathbf{A}_v \mathbf{u} .
+\end{aligned}
+\]
+
+Since this holds for all test functions, i.e.\ for all coefficient vectors $\mathbf{v}$, we may test with one basis function at a time: the choice $\mathbf{v} = (\phi_i, 0)^T$ yields the $i$-th row of $\mathbf{A}\mathbf{u}^x$, and $\mathbf{v} = (0, \phi_i)^T$ yields the $i$-th row of $\mathbf{A}\mathbf{u}^y$. The two velocity components are therefore not coupled through $\mathbf{A}$, which gives the block-diagonal matrix $\mathbf{A}_v = \mathrm{diag}(\mathbf{A},\mathbf{A})$. Moreover, $A_{ij} = A_{ji}$, so $\mathbf{A}$ is symmetric.
+
+\subsubsection*{Local Matrix}
+
+Now using the derived coordinate transformation, performed with the help of the 
+Jacobian, we can calculate the local matrix $\mathbf{A}^{(T)} \in \mathbb{R}^{3\times3}$. We know from above how 
+the global matrix $\mathbf A$ is defined and can now represent it using the local matrices $\mathbf A^{(T)}$ as follows:
+
+\[
+\mathbf{A}_{ij} = 
+\int_{\Omega} \nu \nabla \phi_i(x,y) \cdot \nabla \phi_j(x,y) \, d\Omega 
+= \sum_{T\in\mathcal{T}_h} \int_{T} \nu \nabla \phi_i(x,y) \cdot \nabla \phi_j(x,y) \, d\Omega 
+=: \sum_{T\in\mathcal{T}_h} \mathbf{A}^{(T)}_{ij}
+\]
+
+Now, using $\nabla \phi = \mathbf{J}_T^{-T}\nabla \hat{\phi}(\xi_1,\xi_2)$ and $d\Omega = dxdy=\left|\mathbf{J}_T\right|d\xi_1d\xi_2$, we calculate the 
+formula for all local matrices:
+
+\[
+\begin{aligned}
+    \mathbf{A}^{(T)}_{ij} &= \int_{T} \nu \nabla \phi_i \cdot \nabla \phi_j \, d\Omega = \\[6pt]
     &= \int_{\hat{T}} \nu \left(\mathbf{J}_T^{-T}\nabla \hat{\phi}_i(\xi_1,\xi_2)\right)^{T} \left(\mathbf{J}_T^{-T}\nabla \hat{\phi}_j(\xi_1,\xi_2)\right) \left|\mathbf{J}_T\right| \, d\xi_1d\xi_2 = 
-    \int_{\hat{T}} \nu \left(\nabla \hat{\phi}_i\right)^T\mathbf{J}^{-1}_T\mathbf{J}^{-T}_T \left(\nabla \hat{\phi}_j\right)\left|\mathbf{J}_T\right| \, d\xi_1d\xi_2 = \\[10pt]
-    &= \int_{\hat{T}} \frac{\nu}{2\left|\mathbf{J}_T\right|} \left(\nabla \hat{\phi}_i\right)^T
+    \int_{\hat{T}} \nu \left(\nabla \hat{\phi}_i\right)^T\mathbf{J}^{-1}_T\mathbf{J}^{-T}_T \left(\nabla \hat{\phi}_j\right)\left|\mathbf{J}_T\right| \, d\xi_1d\xi_2 = \\[6pt]
+    &= \int_{\hat{T}} \frac{\nu}{\left|\mathbf{J}_T\right|^2} \left(\nabla \hat{\phi}_i\right)^T
     \begin{bmatrix}
     y_3 - y_1    & -(x_3 - x_1) \\
     -(y_2 - y_1) & x_2 - x_1
@@ -485,28 +582,28 @@ Now using the derived coordinate transformation, performed with the help of the 
     y_3 - y_1    & -(y_2 - y_1) \\
     -(x_3 - x_1) & x_2 - x_1
     \end{bmatrix} 
-    \left(\nabla \hat{\phi}_j\right)\left|\mathbf{J}_T\right| \, d\xi_1d\xi_2 = \\[10pt]
+    \left(\nabla \hat{\phi}_j\right)\left|\mathbf{J}_T\right| \, d\xi_1d\xi_2 = \\[6pt]
     &= \frac{\nu}{\left|\mathbf{J}_T\right|} \int_{\hat{T}} \left(\nabla \hat{\phi}_i\right)^T \mathbf{Q} \left(\nabla \hat{\phi}_j\right) \, d\xi_1d\xi_2 
     = \frac{\nu}{2\left|\mathbf{J}_T\right|} \left(\nabla \hat{\phi}_i\right)^T \mathbf{Q} \left(\nabla \hat{\phi}_j\right)
 \end{aligned}
 \]
 
-\vspace{1.5ex}
+\vspace{0.5ex}
 
 After calculating the vector-matrix-vector products explicitly using the constant reference gradients \quad $\nabla \hat{\phi}_1 = [-1, -1]^T$, $\nabla \hat{\phi}_2 = [1, 0]^T$, and $\nabla \hat{\phi}_3 = [0, 1]^T$, we obtain the fully expanded local element matrix:
 
-\vspace{1.5ex}
+\vspace{0.5ex}
 
 \[
 \begin{aligned}
-    \mathbf{A}^{loc} &= \frac{\nu}{\left|\mathbf{J}_T\right|}
+    \mathbf{A}^{(T)} &= \frac{\nu}{2\left|\mathbf{J}_T\right|}
     \begin{bmatrix}
         \nabla \hat{\phi}_1\mathbf{Q}\nabla \hat{\phi}_1 & 
         \nabla \hat{\phi}_1\mathbf{Q}\nabla \hat{\phi}_2 &
-        \nabla \hat{\phi}_1\mathbf{Q}\nabla \hat{\phi}_3 \\[10pt]
+        \nabla \hat{\phi}_1\mathbf{Q}\nabla \hat{\phi}_3 \\[6pt]
         \nabla \hat{\phi}_2\mathbf{Q}\nabla \hat{\phi}_1 &
         \nabla \hat{\phi}_2\mathbf{Q}\nabla \hat{\phi}_2 &
-        \nabla \hat{\phi}_2\mathbf{Q}\nabla \hat{\phi}_3 \\[10pt]
+        \nabla \hat{\phi}_2\mathbf{Q}\nabla \hat{\phi}_3 \\[6pt]
         \nabla \hat{\phi}_3\mathbf{Q}\nabla \hat{\phi}_1 &
         \nabla \hat{\phi}_3\mathbf{Q}\nabla \hat{\phi}_2 &
         \nabla \hat{\phi}_3\mathbf{Q}\nabla \hat{\phi}_3 \\
@@ -517,8 +614,7 @@ After calculating the vector-matrix-vector products explicitly using the constan
 \[
 \begin{aligned}
     \mathbf{Q} &= 
-    % Cf(\mathbf{J}_T)^T Cf(\mathbf{J}_T) = 
-    \mathbf{J}_T^{-1}\mathbf{J}_T^{-T} = \begin{bmatrix}
+    \left|\mathbf{J}_T\right|^2\mathbf{J}_T^{-1}\mathbf{J}_T^{-T} = \begin{bmatrix}
         (y_3 - y_1)^2 + (x_3 - x_1)^2 & 
         (y_1 - y_2)(y_3 - y_1) + (x_2 - x_1)(x_1 - x_3) \\
         (y_1 - y_2)(y_3 - y_1) + (x_2 - x_1)(x_1 - x_3) & 
@@ -527,11 +623,10 @@ After calculating the vector-matrix-vector products explicitly using the constan
 \end{aligned}
 \]
 
-\vspace{1.5ex}
+\vspace{0.5ex}
 
-Please note that the matrices $\mathbf{Q}$ and $\mathbf{A}^{loc}$ are symmetric. This structural property is highly advantageous for optimizing numerical calculations.
+Please note that $\mathbf{Q}$ and $\mathbf{A}^{(T)}$ are symmetric, since $\mathbf{Q}$ is a product of the form $\mathbf{M}\mathbf{M}^T$. Hence only the six entries with $i\le j$ have to be computed and the remaining ones are obtained by mirroring, and the global matrix $\mathbf{A}=\sum_T\mathbf{A}^{(T)}$ is symmetric as well.
 
-%----------------------------------------------------------------------------
 \subsection{Pressure Matrices \texorpdfstring{$\mathbf{B}_x$ and $\mathbf{B}_y$}{Bx and By} on the \texorpdfstring{$P_1$-iso-$P_1$}{P1-iso-P1} Macro-Element}
 
 \begin{wrapfigure}[18]{l}{0.23\textwidth}
@@ -558,42 +653,45 @@ The matrices $\mathbf{B}_x$ and $\mathbf{B}_y$ are the discrete counterpart of t
     sharp corners
 ]
 \begin{center}
-   $\displaystyle -\int_{\Omega} p(\nabla \cdot v) \, d\Omega$ 
+   $\displaystyle b(\mathbf{v},p) = -\int_{\Omega} p(\nabla \cdot \mathbf{v}) \, d\Omega$ 
 \end{center}
 \end{tcolorbox}
 
-\begin{align*}
--\int_{\Omega} p (\nabla \cdot \mathbf{v}) \, d\Omega &= \left| \begin{aligned} p(x,y) &\approx \sum_{j=1}^{N_p} p_j \psi_j \\ \mathbf{v}(x,y) &= \begin{bmatrix} v_x(x,y) \\ v_y(x,y) \end{bmatrix} \end{aligned} \right| = -\int_{\Omega} \sum_{j=1}^{N_p} p_j \psi_j \begin{bmatrix} \frac{\partial}{\partial x} \\ \frac{\partial}{\partial y} \end{bmatrix} \cdot \begin{bmatrix} v_x \\ v_y \end{bmatrix} \, d\Omega = \\[10pt]
-&= \left[ \sum_{j=1}^{N_p} p_j \cdot \left( -\int_{\Omega} \psi_j \frac{\partial v_x}{\partial x} \, d\Omega \right) \right] + \left[ \sum_{j=1}^{N_p} p_j \cdot \left( -\int_{\Omega} \psi_j \frac{\partial v_y}{\partial y} \, d\Omega \right) \right] = \left| \begin{aligned} v_x(x,y) &= \phi_i(x,y) \\ v_y(x,y) &= \phi_i(x,y) \end{aligned} \right| = \\[10pt]
-&= \sum_{j=1}^{N_p} p_j \cdot \left( -\int_{\Omega} \psi_j \frac{\partial \phi_i}{\partial x} \, d\Omega \right) + \sum_{j=1}^{N_p} p_j \cdot \left( -\int_{\Omega} \psi_j \frac{\partial \phi_i}{\partial y} \, d\Omega \right) = \sum_{j=1}^{N_p} p_j (B_x)_{ji} + \sum_{j=1}^{N_p} p_j (B_y)_{ji} = \\[10pt]
-&= \mathbf{B}_x^T \mathbf{p} + \mathbf{B}_y^T \mathbf{p} = \begin{bmatrix} \mathbf{B}_x^T & \mathbf{B}_y^T \end{bmatrix} 
-\begin{bmatrix} 
-    \mathbf{p} \\ 
-    \mathbf{p} 
-\end{bmatrix} 
-\end{align*}
-
-\subsubsection*{Local Matrix}
-
-Summing the contribution from each of the four children, the local matrix entries are expressed as follows:
+Let $\mathbf{v} = \begin{bmatrix} v_x \\ v_y \end{bmatrix} \in X_h$ and $p \in Q_h$. We then have
 \[
 \begin{aligned}
-    \left(\mathbf{B}_x^{loc}\right)_{ij} 
-    &= -\sum_{m=1}^{4} \int_{T^f_m} \psi_j \frac{\partial \phi_i}{\partial x} \, d\Omega = \left|
-    \begin{array}{c}
-         \frac{\partial \phi_i}{\partial x} = |\mathbf{J}_{T}|^{-1}\left((y_3 - y_1)\frac{\partial \hat{\phi} _i}{\partial \xi _1} - (y_2 - y_1)\frac{\partial \hat{\phi} _i}{\partial \xi _2}\right)\\[7pt]
-         d\Omega = dxdy=\left|\mathbf{J}_{T}\right|d\xi_1d\xi_2
-    \end{array}
-    \right|=\\[10pt]
-    &= -\sum_{m=1}^{4} \left[(y^m_3 - y^m_1)\frac{\partial \hat{\phi} _i}{\partial \xi _1} - (y^m_2 - y^m_1)\frac{\partial \hat{\phi} _i}{\partial \xi _2} \right]\int_{\hat{T}} \hat{\psi}_j \, d\xi_1d\xi_2 
-    = -\sum_{m=1}^{4} \frac{1}{2}\mathbf{\Lambda}_{jm}  \left[(y^m_3 - y^m_1)\frac{\partial \hat{\phi} _i}{\partial \xi _1} - (y^m_2 - y^m_1)\frac{\partial \hat{\phi} _i}{\partial \xi _2} \right]
+b(\mathbf{v},p)
+&= -\int_{\Omega} p \left(\frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y}\right) d\Omega 
+ = -\int_{\Omega} p \, \frac{\partial v_x}{\partial x} \, d\Omega - \int_{\Omega} p \, \frac{\partial v_y}{\partial y} \, d\Omega .
+\end{aligned}
+\]
+Using the expansions $p = \sum_{j=1}^{N_p} p_j \psi_j(x,y)$, $v_x = \sum_{i=1}^{N_v} v^x_i \phi_i(x,y)$, $v_y = \sum_{i=1}^{N_v} v^y_i \phi_i(x,y)$ with the corresponding coefficient vectors $\mathbf{p} = (p_1,\dots,p_{N_p})^T$, $\mathbf{v}^x = (v^x_1,\dots,v^x_{N_v})^T$, $\mathbf{v}^y = (v^y_1,\dots,v^y_{N_v})^T$, we have
+\[
+\begin{aligned}
+b(\mathbf{v},p)
+&= \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} p_j \Bigl(\underbrace{-\int_{\Omega} \psi_j \frac{\partial \phi_i}{\partial x} \, d\Omega}_{=:(B_x)_{ji}}\Bigr) v^x_i
+ + \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} p_j \Bigl(\underbrace{-\int_{\Omega} \psi_j \frac{\partial \phi_i}{\partial y} \, d\Omega}_{=:(B_y)_{ji}}\Bigr) v^y_i \\[6pt]
+&= \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} p_j \, (B_x)_{ji} \, v^x_i + \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} p_j \, (B_y)_{ji} \, v^y_i
+ = \mathbf{p}^T \mathbf{B}_x \mathbf{v}^x + \mathbf{p}^T \mathbf{B}_y \mathbf{v}^y \\[6pt]
+&= \mathbf{p}^T \begin{bmatrix} \mathbf{B}_x & \mathbf{B}_y \end{bmatrix} \begin{bmatrix} \mathbf{v}^x \\ \mathbf{v}^y \end{bmatrix}
+ = \mathbf{p}^T \mathbf{B} \, \mathbf{v}.
 \end{aligned}
 \]
 
-Similarly:
+\subsubsection*{Local Matrix}
+Using the derivatives of the shape functions \eqref{eq:grad_for_Bx_By} and $d\Omega = dxdy=\left|\mathbf{J}_{T}\right|d\xi_1d\xi_2$, we
+sum the contribution from each of the four children, and express the local matrix entries as follows:
+
 \[
-\left(\mathbf{B}_y^{loc}\right)_{ij} = -\sum_{m=1}^{4} \int_{T^f_m} \psi_j \frac{\partial \phi_i}{\partial y} \, d\Omega,
-= -\sum_{m=1}^{4} \frac{1}{2}\mathbf{\Lambda}_{jm}  \left[-(x_3 - x_1)\frac{\partial \hat{\phi} _i}{\partial \xi _1} + (x_2 - x_1)\frac{\partial \hat{\phi} _i}{\partial \xi _2}\right]
+\begin{aligned}
+    \left(\mathbf{B}_x^{(T)}\right)_{ji} 
+    &= -\sum_{m=1}^{4} \int_{T^f_m} \psi_j \frac{\partial \phi_i}{\partial x} \, d\Omega
+    = -\sum_{m=1}^{4} \left[(y^m_3 - y^m_1)\frac{\partial \hat{\phi} _i}{\partial \xi _1} - (y^m_2 - y^m_1)\frac{\partial \hat{\phi} _i}{\partial \xi _2} \right]\int_{\hat{T}} \hat{\psi}_j \, d\xi_1d\xi_2 \\[6pt]
+    &= -\sum_{m=1}^{4} \frac{1}{2}\mathbf{\Lambda}_{jm}  \left[(y^m_3 - y^m_1)\frac{\partial \hat{\phi} _i}{\partial \xi _1} - (y^m_2 - y^m_1)\frac{\partial \hat{\phi} _i}{\partial \xi _2} \right] \\[6pt]
+    \left(\mathbf{B}_y^{(T)}\right)_{ji} 
+    &=-\sum_{m=1}^{4} \int_{T^f_m} \psi_j \frac{\partial \phi_i}{\partial y} \, d\Omega
+    = -\sum_{m=1}^{4} \frac{1}{2}\mathbf{\Lambda}_{jm}  \left[-(x^m_3 - x^m_1)\frac{\partial \hat{\phi} _i}{\partial \xi _1} + (x^m_2 - x^m_1)\frac{\partial \hat{\phi} _i}{\partial \xi _2}\right]
+\end{aligned}
 \]
 
 
@@ -670,7 +768,7 @@ The reduction of the integral
 \int_{\hat T} \hat\psi_j\,d\xi_1d\xi_2 = \frac{1}{2}\, \hat\psi_j(q_m) = \frac{1}{2}\, \Lambda_{jm}
 \]
 
-to a two evaluations -- that of a centroid $q_m$ and an area -- is due to  the fact that $\hat\psi_j$ is 
+\noindent to two evaluations -- that of a centroid $q_m$ and an area -- is due to  the fact that $\hat\psi_j$ is 
 affine on $\hat T$. For any affine function $f$, the mean value theorem states that the 
 average of $f$ over a convex region $\Omega$ equals the value of $f$ at the region's centroid $\mathbf{c}$:
 
@@ -679,7 +777,7 @@ average of $f$ over a convex region $\Omega$ equals the value of $f$ at the regi
 \]
 
 For convenience, the required values are summarized in the table above. Additionally, the 
-intuitive plot used for the calculatios is presented below.
+intuitive plot used for the calculations is presented below.
 
 \begin{figure}[H]
     \centering
@@ -689,6 +787,8 @@ intuitive plot used for the calculatios is presented below.
     \caption{}
     \label{fig:B_construction}
 \end{figure}
+
+\vspace{3.3em}
 
 %----------------------------------------------------------
 
@@ -704,50 +804,40 @@ The load vector $\mathbf{F}$ is the discrete counterpart of the right-hand side 
     sharp corners
 ]
 \begin{center}
-   $\displaystyle \int_{\Gamma_N} h \cdot v \, d\Gamma - \int_{\Omega} \nu \nabla r_g : \nabla v \, d\Omega$
+   $\displaystyle F(\mathbf{v}) = \int_{\Gamma_N} \mathbf{h} \cdot \mathbf{v} \, d\Gamma - \int_{\Omega} \nu \nabla \mathbf{r}_g : \nabla \mathbf{v} \, d\Omega$
 \end{center}
 \end{tcolorbox}
 
+Let $\mathbf{h} = \begin{bmatrix} h_x \\ h_y \end{bmatrix}$, $\mathbf{v} = \begin{bmatrix} v_x \\ v_y \end{bmatrix} \in X_h$ and $\mathbf{r}_g = \begin{bmatrix} r_g^x \\ r_g^y \end{bmatrix}$. We then have
 
-\begin{align*}
-\int_{\Gamma_N} \mathbf{h}\cdot\mathbf{v}\,d\Gamma - \int_{\Omega}\nu\nabla \mathbf{r}_g:\nabla \mathbf{v}\,d\Omega
-&=\left|
-\begin{array}{c}
-    \mathbf{h}(x,y) = \begin{bmatrix} h_x(x,y) \\ h_y(x,y) \end{bmatrix}
-    \qquad
-    \mathbf{v}(x,y) = \begin{bmatrix} v_x(x,y) \\ v_y(x,y) \end{bmatrix}
-    \qquad
-    \mathbf{r}_g(x,y) = \begin{bmatrix} r_g^x(x,y) \\ r_g^y(x,y) \end{bmatrix}
-\end{array}
-\right| = \\[10pt]
-&=\int_{\Gamma_N}\!\left(h_x v_x + h_y v_y\right)d\Gamma
-- \int_{\Omega}\nu\left(\nabla r_g^x\cdot\nabla v_x + \nabla r_g^y\cdot\nabla v_y\right)d\Omega = \\[10pt]
-&=\left[\int_{\Gamma_N}\! h_x v_x\,d\Gamma - \int_{\Omega}\nu\nabla r_g^x\cdot\nabla v_x\,d\Omega\right]
-+\left[\int_{\Gamma_N}\! h_y v_y\,d\Gamma - \int_{\Omega}\nu\nabla r_g^y\cdot\nabla v_y\,d\Omega\right] =
-\\[10pt]
-&=\left|
-\begin{array}{c}
-    r_g^x(x,y) \approx \displaystyle\sum_{i=1}^{N_v} \left(\mathbf{r}_g^{\,x}\right)_i \phi_i(x,y)
-    \qquad
-    r_g^y(x,y) \approx \displaystyle\sum_{i=1}^{N_v} \left(\mathbf{r}_g^{\,y}\right)_i \phi_i(x,y)
-\end{array}
-\right| = \\[10pt]
-&=\left[\int_{\Gamma_N}\! h_x v_x\,d\Gamma - \sum_{i=1}^{N_v}\left(\mathbf{r}_g^{\,x}\right)_i\int_{\Omega}\nu\nabla \phi_i\cdot\nabla v_x\,d\Omega\right]
-+\left[\cdots\right]_{y} = \\[10pt]
-&=\left|
-\begin{array}{c}
-\displaystyle v_x(x,y) = \phi_j(x,y) \\
-\displaystyle v_y(x,y) = \phi_j(x,y)
-\end{array}
-\right| = \\[10pt]
-&=\left[\int_{\Gamma_N}\! h_x \phi_j\,d\Gamma - \sum_{i=1}^{N_v}\left(\mathbf{r}_g^{\,x}\right)_i A_{ji}\right]
-+\left[\int_{\Gamma_N}\! h_y \phi_j\,d\Gamma - \sum_{i=1}^{N_v}\left(\mathbf{r}_g^{\,y}\right)_i A_{ji}\right] = \\[10pt]
-&=\left|\mathbf{A}=\mathbf{A}^T\right| = \left(\mathbf{F}_{forces}^{\,x} - \mathbf{A}\mathbf{r}_g^x\right)_j
-+\left(\mathbf{F}_{forces}^{\,y} - \mathbf{A}\mathbf{r}_g^y\right)_j
-\end{align*}
+\vspace{1.3em}
 
-\vspace{1ex}
-where:
+\[
+\begin{aligned}
+F(\mathbf{v})
+&= \int_{\Gamma_N}\!\left(h_x v_x + h_y v_y\right)d\Gamma
+ - \int_{\Omega}\nu\left(\nabla r_g^x\cdot\nabla v_x + \nabla r_g^y\cdot\nabla v_y\right)d\Omega \\[6pt]
+&= \left[\int_{\Gamma_N}\! h_x v_x\,d\Gamma - \int_{\Omega}\nu\nabla r_g^x\cdot\nabla v_x\,d\Omega\right]
+ +\left[\int_{\Gamma_N}\! h_y v_y\,d\Gamma - \int_{\Omega}\nu\nabla r_g^y\cdot\nabla v_y\,d\Omega\right].
+\end{aligned}
+\]
+
+\vspace{1.3em}
+
+Using the expansions $r_g^x = \sum_{i=1}^{N_v} (\mathbf{r}_g^{\,x})_i \, \phi_i(x,y)$, $r_g^y = \sum_{i=1}^{N_v} (\mathbf{r}_g^{\,y})_i \, \phi_i(x,y)$, $v_x = \sum_{j=1}^{N_v} v^x_j \phi_j(x,y)$, $v_y = \sum_{j=1}^{N_v} v^y_j \phi_j(x,y)$ with 
+the coefficient vectors $\mathbf{v}^x = (v^x_1,\dots,v^x_{N_v})^T$ and $\mathbf{v}^y = (v^y_1,\dots,v^y_{N_v})^T$, we have
+
+\[
+\begin{aligned}
+F(\mathbf{v})
+&= \sum_{j=1}^{N_v} v^x_j \left[\int_{\Gamma_N}\! h_x \phi_j\,d\Gamma - \sum_{i=1}^{N_v}\underbrace{\int_{\Omega}\nu\nabla \phi_j\cdot\nabla \phi_i\,d\Omega}_{=\,A_{ji}}\left(\mathbf{r}_g^{\,x}\right)_i\right]
+ +\sum_{j=1}^{N_v} v^y_j \left[\int_{\Gamma_N}\! h_y \phi_j\,d\Gamma - \sum_{i=1}^{N_v}A_{ji}\left(\mathbf{r}_g^{\,y}\right)_i\right] \\[6pt]
+&= \left(\mathbf{v}^x\right)^T\left(\mathbf{F}_{forces}^{\,x} - \mathbf{A}\mathbf{r}_g^x\right)
+ +\left(\mathbf{v}^y\right)^T\left(\mathbf{F}_{forces}^{\,y} - \mathbf{A}\mathbf{r}_g^y\right)
+ = \mathbf{v}^T\left(\mathbf{F}_{forces} - \mathbf{A}_v\mathbf{r}_g\right) = \mathbf{v}^T\mathbf{F},
+\end{aligned}
+\]
+where
 
 \[
 \left(\mathbf{F}_{forces}^{\,x}\right)_j = \int_{\Gamma_N} h_x\,\phi_j\,d\Gamma 
@@ -755,8 +845,11 @@ where:
 \left(\mathbf{F}_{forces}^{\,y}\right)_j = \int_{\Gamma_N} h_y\,\phi_j\,d\Gamma
 \]
 
-\vspace{1.5em}
-are the discrete Neumann traction loads, and the second term in each bracket is exactly the stiffness matrix $\mathbf{A}$ applied to the known lifting coefficients, since it is the same bilinear form $\int_\Omega \nu\nabla\phi_i\cdot\nabla\phi_j\,d\Omega$ evaluated once with the trial index attached to $\mathbf{r}_g$ rather than to an unknown $\mathbf{u}$. Stacking the $x$- and $y$-components gives the final, compact result:
+\vspace{1.3em}
+
+\noindent are the discrete Neumann traction loads, and the second term in each bracket is exactly the stiffness matrix $\mathbf{A}$ applied to the known lifting coefficients, since it is the same bilinear form $\int_\Omega \nu\nabla\phi_i\cdot\nabla\phi_j\,d\Omega$ evaluated once with the trial index attached to $\mathbf{r}_g$ rather than to an unknown $\mathbf{u}$. Since this holds for all coefficient vectors $\mathbf{v}$, stacking the $x$- and $y$-components gives the final, compact result:
+
+\vspace{1.3em}
 
 \[
 \mathbf{F} = \int_{\Gamma_N} h \cdot v \, d\Gamma - \int_{\Omega} \nu \nabla r_g : \nabla v \, d\Omega = \mathbf{F}_{forces} - 
@@ -771,16 +864,18 @@ are the discrete Neumann traction loads, and the second term in each bracket is 
 \]
 
 \vspace{1.5em}
-During the further calculations no Neumann boundary conditions are enforced, instead the outlet is left as the traction-free boundary $\Gamma_N$, so $\mathbf h = \mathbf 0$ and $\mathbf F_{\text{forces}} = \mathbf 0$ in subsequent formulations. As a result, the expression simplifies further to just:
+During the further calculations no inhomogeneous boundary conditions are enforced, instead the outlet is left as the traction-free boundary $\Gamma_N$, so $\mathbf h = \mathbf 0$ and $\mathbf F_{\text{forces}} = \mathbf 0$ in subsequent formulations. As a result, the expression simplifies further to just:
 
 \[
 \mathbf{F} = - \mathbf{A}_v\mathbf{r}_g
 \]
 
+\vspace{3.3em}
+
 \subsubsection*{Construction of the Lifting Function \texorpdfstring{$\mathbf{r}_g$}{rg}}
 
 The strong Dirichlet condition reads $\mathbf u = \mathbf g$ on $\Gamma_D$, and the weak formulation is stated for the homogeneous unknown $\mathbf u \in X$ via the decomposition
-$\mathbf{u} = \mathbf{u}_h + \mathbf{r}_g$. Discretely, $\mathbf{r}_g \in \mathbb{R}^{2N_v}$ is simply the nodal interpolant of $\mathbf g$. For every fine-mesh node $X_i$:
+$\mathbf{u} = \mathbf{u}_0 + \mathbf{r}_g$. Discretely, $\mathbf{r}_g \in \mathbb{R}^{2N_v}$ is simply the nodal interpolant of $\mathbf g$. For every fine-mesh node $X_i$:
 
 \begin{equation}
 \label{eq:lifting_function}
@@ -800,7 +895,7 @@ Specifically, the horizontal inflow velocity $g_x$ is prescribed as a parameteri
 g_x(y) = -\alpha (y - y_1)(y - y_2),
 \]
 
-where $\alpha > 0$ controls the peak inflow amplitude, and $g_x(y_1) = g_x(y_2) = 0$ enforces zero velocity at the boundaries of the inlet. Walls carry the homogeneous no-slip value $\mathbf g = \mathbf 0$ automatically, since $\mathbf{r}_g$ is zero everywhere it is not explicitly prescribed.
+\noindent where $\alpha > 0$ controls the peak inflow amplitude, and $g_x(y_1) = g_x(y_2) = 0$ enforces zero velocity at the boundaries of the inlet. Walls carry the homogeneous no-slip value $\mathbf g = \mathbf 0$ automatically, since $\mathbf{r}_g$ is zero everywhere it is not explicitly prescribed.
 
 \begin{figure}[H]
     \centering
@@ -818,14 +913,16 @@ where $\alpha > 0$ controls the peak inflow amplitude, and $g_x(y_1) = g_x(y_2) 
         \caption{$\mathbf{r}_g$ depicted for a set of $\alpha$ values, namely: $\alpha_i \in \{0.3, \, 0.7, \, 1.5, \, 2.5, \, 5\}$.}
         \label{fig:liftings_alpha}
     \end{subfigure}
+    \caption{Boundary conditions and the lifting function $\mathbf{r}_g$ for the exchanger device.}
     \label{fig:liftings}
 \end{figure}
 
 %--------------------------------------------------------------------
 
-\subsection{The Continuity Equation}
-The continuity equation is the discrete counterpart of the incompressibility constraint tested against the pressure space: it is what actually determines the right-hand side of the pressure block of the saddle-point system, rather than leaving it at $\mathbf{0}$ as the homogeneous formulation might suggest. Because the true velocity field is split as $\mathbf{u} = \mathbf{u}_h + \mathbf{r}_g$, and only the total field $\mathbf{u}$ is required to be divergence-free, the lifting function $\mathbf{r}_g$ -- which carries the prescribed inlet profile and is not itself divergence-free -- forces the homogeneous unknown
-$\mathbf{u}_h$ to compensate for exactly the divergence that $\mathbf{r}_g$ introduces.
+\subsection{The Continuity Equation}\label{sec:continuity}
+
+The continuity equation is the discrete counterpart of the incompressibility constraint tested against the pressure space: it is what actually determines the right-hand side of the pressure block of the saddle-point system, rather than leaving it at $\mathbf{0}$ as the homogeneous formulation might suggest. Because the true velocity field is split as $\mathbf{u} = \mathbf{u}_0 + \mathbf{r}_g$, and only the total field $\mathbf{u}$ is required to be divergence-free, the lifting function $\mathbf{r}_g$ -- which carries the prescribed inlet profile and is not itself divergence-free -- forces the homogeneous unknown
+$\mathbf{u}_0$ to compensate for exactly the divergence that $\mathbf{r}_g$ introduces.
 
 \subsubsection*{Weak formulation}
 
@@ -836,57 +933,93 @@ $\mathbf{u}_h$ to compensate for exactly the divergence that $\mathbf{r}_g$ intr
 ]
 \begin{center}
    $\displaystyle
-    -\int_{\Omega} q \, (\nabla \cdot u)\, d\Omega =
-    \int_{\Omega} q \, (\nabla \cdot r_g)\, d\Omega$
+    b(\mathbf{u},q) = -\int_{\Omega} q \, (\nabla \cdot \mathbf{u})\, d\Omega =
+    G(q) = \int_{\Omega} q \, (\nabla \cdot \mathbf{r}_g)\, d\Omega$
 \end{center}
 \end{tcolorbox}
 
+\vspace{1.3ex}
+
+Let $\mathbf{u} = \begin{bmatrix} u_x \\ u_y \end{bmatrix} \in X_h$ and $q \in Q_h$. We then have
+
+\vspace{1.3ex}
+
 \[
 \begin{aligned}
--\int_{\Omega} q\,(\nabla\cdot \mathbf{u})\,d\Omega
-&= \left|
-\begin{array}{c}
-    q(x,y) \approx \displaystyle\sum_{j=1}^{N_p} p_j\psi_j(x,y) \\[10pt]
-    \mathbf{u}(x,y) = \begin{bmatrix} u_x(x,y) \\ u_y(x,y) \end{bmatrix}
-\end{array}
-\right|
-= -\int_{\Omega} \sum_{j=1}^{N_p} p_j\psi_j
-\begin{bmatrix} \frac{\partial}{\partial x} \\ \frac{\partial}{\partial y} \end{bmatrix}
-\cdot
-\begin{bmatrix} u_x \\ u_y \end{bmatrix} d\Omega = \\[10pt]
-&= \left[\sum_{j=1}^{N_p} p_j\cdot\left(-\int_{\Omega}\psi_j\frac{\partial u_x}{\partial x}\,d\Omega\right)\right]
-+\left[\sum_{j=1}^{N_p} p_j\cdot\left(-\int_{\Omega}\psi_j\frac{\partial u_y}{\partial y}\,d\Omega\right)\right]
-= \left|
-\begin{array}{c}
-    u_x(x,y) \approx \displaystyle\sum_{i=1}^{N_v} u_i^x\phi_i(x,y) \\[10pt]
-    u_y(x,y) \approx \displaystyle\sum_{i=1}^{N_v} u_i^y\phi_i(x,y)
-\end{array}
-\right| = \\[10pt]
-&= \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} p_j\cdot\left(-\int_{\Omega}\psi_j\frac{\partial \phi_i}{\partial x}\,d\Omega\right)u_i^x
-+ \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} p_j\cdot\left(-\int_{\Omega}\psi_j\frac{\partial \phi_i}{\partial y}\,d\Omega\right)u_i^y = \\[10pt]
-&= \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} p_j(B_x)_{ji}u_i^x + \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} p_j(B_y)_{ji}u_i^y = \mathbf{p}^T\mathbf{B}_x\mathbf{u}_x + \mathbf{p}^T\mathbf{B}_y\mathbf{u}_y = \mathbf{p}^T\mathbf{B}\mathbf{u}\\[10pt]
-\int_{\Omega} q\,(\nabla\cdot \mathbf{r}_g)\,d\Omega 
-&=  \mathbf{p}^T\mathbf{B}_x\mathbf{r}_g^x + \mathbf{p}^T\mathbf{B}_y\mathbf{r}_g^y = \mathbf{p}^T\mathbf{B}\mathbf{r}_g
+b(\mathbf{u},q)
+&= -\int_{\Omega} q \left(\frac{\partial u_x}{\partial x} + \frac{\partial u_y}{\partial y}\right) d\Omega 
+ = -\int_{\Omega} q \, \frac{\partial u_x}{\partial x} \, d\Omega - \int_{\Omega} q \, \frac{\partial u_y}{\partial y} \, d\Omega .
 \end{aligned}
 \]
 
-\vspace{1ex}
-By equating the two sides, we obtain:
+\vspace{1.3ex}
+
+Using the expansions $q = \sum_{j=1}^{N_p} q_j \psi_j(x,y)$, $u_x = \sum_{i=1}^{N_v} u^x_i \phi_i(x,y)$, $u_y = \sum_{i=1}^{N_v} u^y_i \phi_i(x,y)$ with the coefficient vectors $\mathbf{q} = (q_1,\dots,q_{N_p})^T$, $\mathbf{u}^x = (u^x_1,\dots,u^x_{N_v})^T$ and $\mathbf{u}^y = (u^y_1,\dots,u^y_{N_v})^T$, we have
+
+\vspace{1.3ex}
 
 \[
-\begin{aligned}    
-\mathbf{p}^T\mathbf{B}\mathbf{u} &= -\mathbf{p}^T\mathbf{B}\mathbf{r}_g\\[7pt]
-\mathbf{B}\mathbf{u} &= -\mathbf{B}\mathbf{r}_g \\[7pt]
-\mathbf{B}_x\mathbf{u}_x + \mathbf{B}_y\mathbf{u}_y &= -\left(\mathbf{B}_x\mathbf{r}_g^x + \mathbf{B}_y\mathbf{r}_g^y\right)
+\begin{aligned}
+b(\mathbf{u},q)
+&= \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} q_j \Bigl(-\int_{\Omega}\psi_j\frac{\partial \phi_i}{\partial x}\,d\Omega\Bigr) u^x_i
+ + \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} q_j \Bigl(-\int_{\Omega}\psi_j\frac{\partial \phi_i}{\partial y}\,d\Omega\Bigr) u^y_i \\[6pt]
+&= \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} q_j (B_x)_{ji} u^x_i + \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} q_j (B_y)_{ji} u^y_i
+ = \mathbf{q}^T\mathbf{B}_x\mathbf{u}^x + \mathbf{q}^T\mathbf{B}_y\mathbf{u}^y 
+ = \mathbf{q}^T\mathbf{B}\mathbf{u}.
 \end{aligned}
 \]
 
-\vspace{1.5ex}
-As the inlet profile carried by $\mathbf{r}_g$ is generally not divergence-free by itself, so this term acts as the correction the homogeneous velocity unknown $\mathbf{u}_h$ must supply to keep the total field $\mathbf{u} = \mathbf{u}_h + \mathbf{r}_g$ mass-conserving.
+\vspace{1.3ex}
+
+The same computation with $\mathbf{u}$ replaced by the known lifting $\mathbf{r}_g$ gives $b(\mathbf{r}_g,q) = \mathbf{q}^T\mathbf{B}_x\mathbf{r}_g^x + \mathbf{q}^T\mathbf{B}_y\mathbf{r}_g^y = \mathbf{q}^T\mathbf{B}\mathbf{r}_g$, and therefore
+
+\[
+G(q) = \int_{\Omega} q\,(\nabla\cdot \mathbf{r}_g)\,d\Omega = -\,b(\mathbf{r}_g,q) = -\,\mathbf{q}^T\mathbf{B}\mathbf{r}_g .
+\]
+
+\vspace{2.3ex}
+As the inlet profile carried by $\mathbf{r}_g$ is generally not divergence-free by itself, the right-hand side $G(q) = -\mathbf{q}^T\mathbf{B}\mathbf{r}_g$ acts as the correction the homogeneous velocity unknown $\mathbf{u}_0$ must supply to keep the total field $\mathbf{u} = \mathbf{u}_0 + \mathbf{r}_g$ mass-conserving.
 
 \subsection{Saddle-Point System}
-Having concluded with the derivation of all the necessary operators we can move to the next step -- the construction of the saddle point system. By organizing the viscous diffusion blocks and the divergence constraint blocks into a single monolithic operator, we obtain the classic \textit{Karush-Kuhn-Tucker} (KKT) form with pressure unknown acting as a Lagrange multiplier:
+Having concluded with the derivation of all the necessary operators we can move to the next step -- the construction of the saddle point system. In coefficient form, the momentum equation tested with $\mathbf{v}=(v_x,v_y)$ and the continuity equation tested with $q$ read
 
+\begin{align*}
+a(\mathbf{u},\mathbf{v}) + b(\mathbf{v},p) &= \left(\mathbf{v}^x\right)^T\!\left(\mathbf{A}\mathbf{u}^x + \mathbf{B}_x^T\mathbf{p}\right) + \left(\mathbf{v}^y\right)^T\!\left(\mathbf{A}\mathbf{u}^y + \mathbf{B}_y^T\mathbf{p}\right) 
+= -\left(\mathbf{v}^x\right)^T\mathbf{A}\mathbf{r}_g^x - \left(\mathbf{v}^y\right)^T\mathbf{A}\mathbf{r}_g^y = F(\mathbf{v}), \\[4pt]
+b(\mathbf{u},q) &= \mathbf{q}^T\left(\mathbf{B}_x\mathbf{u}^x + \mathbf{B}_y\mathbf{u}^y\right) = -\mathbf{q}^T\left(\mathbf{B}_x\mathbf{r}_g^x + \mathbf{B}_y\mathbf{r}_g^y\right) = G(q),
+\end{align*}
+where $b(\mathbf{v},p) = \mathbf{p}^T\mathbf{B}\mathbf{v} = \mathbf{v}^T\mathbf{B}^T\mathbf{p}$ and, as announced, no Neumann load is used ($\mathbf{h}=\mathbf{0}$, so $\mathbf{F}_{forces}=\mathbf{0}$). Adding both equations gives
+ 
+\small
+{
+\renewcommand{\arraystretch}{2.0}
+\setlength{\arraycolsep}{12pt}
+\[
+\left[\left(\mathbf{v}^x\right)^T\ \left(\mathbf{v}^y\right)^T\ \mathbf{q}^T\right]
+\begin{bmatrix}
+\mathbf{A} & \mathbf{0} & \mathbf{B}_x^T \\
+\mathbf{0} & \mathbf{A} & \mathbf{B}_y^T \\
+\mathbf{B}_x & \mathbf{B}_y & \mathbf{0}
+\end{bmatrix}
+\begin{bmatrix}
+\mathbf{u}^x \\
+\mathbf{u}^y \\
+\mathbf{p}
+\end{bmatrix}
+=
+\left[\left(\mathbf{v}^x\right)^T\ \left(\mathbf{v}^y\right)^T\ \mathbf{q}^T\right]
+\begin{bmatrix}
+-\mathbf{A}\mathbf{r}_g^x \\
+-\mathbf{A}\mathbf{r}_g^y \\
+-\left( \mathbf{B}_x\mathbf{r}_g^x + \mathbf{B}_y\mathbf{r}_g^y \right)
+\end{bmatrix}.
+\]
+}
+\normalsize
+
+Since this must hold for all $\mathbf{v}^x$, $\mathbf{v}^y$ and $\mathbf{q}$, the test vectors cancel and we obtain the classic \textit{Karush-Kuhn-Tucker} (KKT) form with pressure unknown acting as a Lagrange multiplier:
+
+\small
 {
 \renewcommand{\arraystretch}{2.0}
 \setlength{\arraycolsep}{12pt}
@@ -897,8 +1030,8 @@ Having concluded with the derivation of all the necessary operators we can move 
 \mathbf{B}_x & \mathbf{B}_y & \mathbf{0}
 \end{bmatrix}
 \begin{bmatrix}
-\mathbf{u}_x \\
-\mathbf{u}_y \\
+\mathbf{u}^x \\
+\mathbf{u}^y \\
 \mathbf{p}
 \end{bmatrix}
 =
@@ -909,62 +1042,84 @@ Having concluded with the derivation of all the necessary operators we can move 
 \end{bmatrix}
 \]
 }
+\normalsize
 
-\vspace{1.5em}
 The dimensions can be found below:
-
-
+ 
 \begin{gather*}
-    \mathbf{u}_x, \mathbf{u}_y \in \mathbb{R}^{N_v} \qquad
+    \mathbf{u}^x, \mathbf{u}^y \in \mathbb{R}^{N_v} \qquad
     \mathbf{p} \in \mathbb{R}^{N_p} \\[7pt]
     \mathbf{A} \in \mathbb{R}^{N_v \times N_v} \qquad
     \mathbf{B}_x, \mathbf{B}_y \in \mathbb{R}^{N_p \times N_v} \qquad
     \mathbf{B}_x^T, \mathbf{B}_y^T \in \mathbb{R}^{N_v \times N_p} \qquad
     \mathbf{A}\mathbf{r}_g^x, \mathbf{A}\mathbf{r}_g^y \in \mathbb{R}^{N_v} \qquad
-    \mathbf{B}\mathbf{r}_g \in \mathbb{R}^{N_p}
+    \mathbf{B}_x\mathbf{r}_g^x, \mathbf{B}_y\mathbf{r}_g^y \in \mathbb{R}^{N_p}
 \end{gather*}
 
-
-
-
-as a result, the structure of the matrix $\mathbf{K}\in\mathbb{R}^{(2N_v+N_p)\times(2N_v+N_p)}$ couples $2N_v$ fine-mesh velocity unknowns to
+\noindent as a result, the structure of the matrix $\mathbf{K}\in\mathbb{R}^{(2N_v+N_p)\times(2N_v+N_p)}$ couples $2N_v$ fine-mesh velocity unknowns to
 $N_p$ coarse-mesh pressure unknowns.
 
 \begin{figure}[H]
     \centering
     \captionsetup{font=small}
-    \includegraphics[width=0.61\linewidth]{Stokes_K_matrix_labeled.png}
+    \includegraphics[width=0.41\linewidth]{Stokes_K_matrix_labeled.png}
     \caption{A matrix constructed for the exchanger device's geometry.}
     \label{fig:matrix_K_structure}
 \end{figure}
 
 However, while the viscous block $\mathbf{A}$ is symmetric positive definite, the zero block on the diagonal 
-makes $\mathbf{K}_h$ \textit{symmetric indefinite}. Consequently, the system possesses both positive and negative real eigenvalues. 
-To eliminate this rank deficiency and guarantee a uniquely solvable linear system, \textit{pressure pinning} 
-strategy will be discussed in the next section.
-Additionally, note that the FOM system can also be represented in the following forms below. In this context the $h$ notation represents 
-the \textit{high fidelity} operators and vectors. 
-
+makes $\mathbf{K}$ \textit{symmetric indefinite}. Consequently, the system possesses both positive and negative real 
+eigenvalues. Since both Dirichlet and Neumann boundary conditions are imposed, the pressure is uniquely determined 
+and the system has no rank deficiency. Additionally, note that the system can also be represented as the 
+$2\times 2$ block system
 \[
-\begin{aligned}
-    \begin{bmatrix}
-        \mathbf{M}^h_v & \left(\mathbf{B}^h\right)^T \\[5pt]
-        \mathbf{B}^h   & \mathbf{0}
-    \end{bmatrix}
-    \begin{bmatrix}
-        \mathbf{u}^h \\[5pt]
-        \mathbf{p}^h
-    \end{bmatrix}
-    &=
-    \begin{bmatrix}
-        \mathbf{F}^h \\[5pt]
-        \mathbf{G}^h
-    \end{bmatrix} \\[10pt]
-    \mathbf{K}^h \mathbf{x}^h &= \mathbf{f}^h
-\end{aligned}
+\begin{bmatrix}
+    \mathbf{A}_v & \mathbf{B}^T \\[5pt]
+    \mathbf{B}   & \mathbf{0}
+\end{bmatrix}
+\begin{bmatrix}
+    \mathbf{u} \\[5pt]
+    \mathbf{p}
+\end{bmatrix}
+=
+\begin{bmatrix}
+    \mathbf{F} \\[5pt]
+    \mathbf{G}
+\end{bmatrix}
 \]
 
-Moving the right-hand side to the left, and collecting $\mathbf{u}_h+\mathbf{r}_g$ into the total velocity, the 
+\vspace{1.3em}
+
+\noindent with $\mathbf{A}_v = \begin{bmatrix} \mathbf{A} & \mathbf{0} \\ \mathbf{0} & \mathbf{A} \end{bmatrix}$, 
+$\mathbf{B} = \begin{bmatrix} \mathbf{B}_x & \mathbf{B}_y \end{bmatrix}$, 
+$\mathbf{u} = \begin{bmatrix} \mathbf{u}^x \\ \mathbf{u}^y \end{bmatrix}$, 
+$\mathbf{F} = -\mathbf{A}_v\mathbf{r}_g$ and $\mathbf{G} = -\mathbf{B}\mathbf{r}_g$. This block form is independent 
+of the spatial dimension: in $d$ dimensions, $\mathbf{A}_v$ is block-diagonal with $d$ copies of $\mathbf{A}$, 
+$\mathbf{B} = \begin{bmatrix} \mathbf{B}_1 & \cdots & \mathbf{B}_d \end{bmatrix}$ and $\mathbf{u}$ stacks the $d$ 
+velocity components. By collecting
+\[
+\mathbf{K} = 
+\begin{bmatrix}
+    \mathbf{A}_v & \mathbf{B}^T \\
+    \mathbf{B}   & \mathbf{0}
+\end{bmatrix}, \qquad
+\mathbf{x} = 
+\begin{bmatrix}
+    \mathbf{u} \\
+    \mathbf{p}
+\end{bmatrix}, \qquad
+\mathbf{f} = 
+\begin{bmatrix}
+    \mathbf{F} \\
+    \mathbf{G}
+\end{bmatrix},
+\]
+we can further write the system compactly as
+\[
+\mathbf{K}\mathbf{x} = \mathbf{f}.
+\]
+
+Moving the right-hand side to the left, and collecting $\mathbf{u}_0 + \mathbf{r}_g$ into the total velocity, the 
 discrete system takes the homogeneous form, which we can compare with the Stokes equations in their continuous form, 
 written in the same manner:
 
@@ -1027,27 +1182,41 @@ unit row and the corresponding entry of $\mathbf{F}$ is set to zero,
 \mathbf{K}_{i,:} \leftarrow \mathbf{e}_i^T, \qquad F_i \leftarrow 0,
 \]
 
-so that the solver returns $u_i = 0$ at this node. Only the row is changed, while the column is left as it is. This is 
+\noindent so that the solver returns $u_i = 0$ at this node. Only the row is changed, while the column is left as it is. This is 
 enough because the prescribed value is zero, so the column contributes nothing to the other equations and no further 
 correction of $\mathbf{F}$ is needed. This is exactly the benefit of the boundary lifting: the nonzero inlet data 
 is already contained in $\mathbf{r}_g$, so enforcing the boundary condition stays this simple.
 
-\subsection{Pressure Null-Space Regulation and Singular Constraints}
-The pressure appears in the equations only through its gradient, and the outlet is a free boundary without a 
-prescribed pressure value. Hence the system determines the pressure only up to an additive constant, and the matrix 
-$\mathbf{K}$ is singular. To remove this ambiguity, the pressure is fixed to zero at a single reference node $p_{ref}$ 
-located at the outlet or the closest coarse pressure node to it, using the same row replacement as before,
-
+The row replacement acts only on the velocity rows of $\mathbf{K}$, i.e.\ on the first block row. We denote 
+the resulting blocks with the subscript $D$: the stiffness matrix $\mathbf{A}$ becomes $\mathbf{A}_D$, with 
+the Dirichlet rows replaced by unit rows, and the gradient blocks $\mathbf{B}_x^T, \mathbf{B}_y^T$ become 
+$\mathbf{B}_{xD}^T, \mathbf{B}_{yD}^T$, with the Dirichlet rows set to zero. Accordingly, the velocity matrix 
+becomes
 \[
-\mathbf{K}_{p_{ref},:} \leftarrow \mathbf{e}_{p_{ref}}^T, \qquad F_{p_{ref}} \leftarrow 0.
+\mathbf{A}_{vD} = 
+\begin{bmatrix}
+    \mathbf{A}_D & \mathbf{0} \\
+    \mathbf{0}   & \mathbf{A}_D
+\end{bmatrix},
 \]
-
-All other pressure values are then computed relative to this reference.
+and the system that is actually solved reads
+\[
+\begin{bmatrix}
+    \mathbf{A}_D & \mathbf{0}   & \mathbf{B}_{xD}^T \\
+    \mathbf{0}   & \mathbf{A}_D & \mathbf{B}_{yD}^T \\
+    \mathbf{B}_x & \mathbf{B}_y & \mathbf{0}
+\end{bmatrix}
+\begin{bmatrix}
+    \mathbf{u}^x \\ \mathbf{u}^y \\ \mathbf{p}
+\end{bmatrix}
+=
+\begin{bmatrix}
+    \mathbf{F}^x_D \\ \mathbf{F}^y_D \\ \mathbf{G}
+\end{bmatrix}.
+\]
+These modified blocks are used again later for the computation of the supremizers.
 
 %----------------------------------------------------------------------------
-
-\newpage
-
 
 \section{Ladyzhenskaya–Babuška–Brezzi Condition}
 In numerical partial differential equations, the \textit{Ladyzhenskaya–Babuška–Brezzi }(LBB) condition is a sufficient condition for a saddle point problem to have a unique solution that depends continuously on the input data.
@@ -1062,14 +1231,14 @@ At the continuous level, the velocity space $V$ and pressure space $Q$ must sati
 \begin{center}
 \begin{align*}
     \exists \beta>0: \quad
-    \inf_{q \in Q_{\setminus\{0\}}} \space \sup_{v \in V_{\setminus\{0\}}} \left(\frac{\int_{\Omega}q(\nabla \cdot v)d\Omega}{\|v\|_{V}\cdot\|q\|_{Q}}\right) \ge \beta 
+    \inf_{q \in Q {\setminus\{0\}}} \space \sup_{v \in X {\setminus\{0\}}} \left(\frac{\int_{\Omega}q(\nabla \cdot v)d\Omega}{|v|_{X}\cdot\|q\|_{Q}}\right) \ge \beta 
 \end{align*}
 \end{center}
 \end{tcolorbox}
+In the following, we want to numerically find the value of $\beta$ for the chosen discretization.
 
 \subsection{Discrete Mapping and Coordinate Representation}
 For this problem it is useful to reformulate the condition in a discrete way. We can start by mapping the continuous functions to their nodal coordinate representations:
-
 
 \[
 v \rightarrow \mathbf{u}=
@@ -1087,123 +1256,40 @@ q \rightarrow \mathbf{p}=
     p_1\\
     \vdots\\
     p_{N_p}
-\end{bmatrix}\in \mathbb{R}^{N_p}\\[10pt]
+\end{bmatrix}\in \mathbb{R}^{N_p}
 \]
-The corresponding discrete differential bilinear forms translate directly into the global block matrices assembled across the mesh:
-
-\small
+Here $\mathbf{u}$ and $\mathbf{p}$ are the coefficient vectors of an arbitrary discrete velocity function $v$ and pressure function $q$. The matrices $\mathbf{A}$, $\mathbf{A}_v$, $\mathbf{B}_x$, $\mathbf{B}_y$ and $\mathbf{B}$ are those introduced in Section~\ref{sec:stiffness_matrix} and the following sections. In addition, we need the pressure mass matrix, which computes the spatial overlap of the pressure basis functions:
 \[
-\begin{array}{lll}
-    \displaystyle
-    \mathbf{A}_{ij} = \int_{\Omega} \nu \nabla \phi_i(x,y) \cdot \nabla \phi_j(x,y) \, d\Omega \quad & 
-    \displaystyle \left(\mathbf{B}_x\right)_{ij} = -\int_{\Omega} \psi_j(x,y)\frac{\partial \phi_i(x,y)}{\partial x} \, d\Omega \quad & 
-    \displaystyle \left(\mathbf{B}_y\right)_{ij} = -\int_{\Omega} \psi_j(x,y) \frac{\partial \phi_i(x,y)}{\partial y} \, d\Omega \\[15pt]
-    \displaystyle \mathbf{B}=
-    \begin{bmatrix}
-        \mathbf{B}_x & \mathbf{B}_y
-    \end{bmatrix}
-    \quad & \displaystyle \mathbf{A}_v=
-\begin{bmatrix}
-    \mathbf{A} & \mathbf{0} \\
-    \mathbf{0} & \mathbf{A}
-\end{bmatrix}
-\quad & \displaystyle \left(\mathbf{M}_p\right)_{ij} = \int_{\Omega} \psi_j(x,y)\psi_i(x,y)\, d\Omega
-\end{array}
+\left(\mathbf{M}_p\right)_{ij} = \int_{\Omega} \psi_j(x,y)\psi_i(x,y)\, d\Omega, \qquad \mathbf{M}_p \in \mathbb{R}^{N_p \times N_p}.
 \]
-\normalsize
-
-Where:
-\begin{itemize}
-    \item $\mathbf{u} \in \mathbb{R}^{2N_v}$ is the velocity vector on a fine grid;
-    \item $\mathbf{p} \in \mathbb{R}^{N_p}$ is the pressure vector on a coarse grid;
-    \item $\mathbf{B}_x \in \mathbb{R}^{N_p \times N_v}$ is the discrete horizontal divergence operator;
-    \item $\mathbf{B}_y \in \mathbb{R}^{N_p \times N_v}$ is the discrete vertical divergence operator;
-    \item $\mathbf{B} \in \mathbb{R}^{N_p \times 2N_v}$ is a discrete divergence operator, responsible for coupling pressure and velocity;
-    \item $\mathbf{A} \in \mathbb{R}^{N_v \times N_v}$ is a discrete Laplacian operator that handles the viscosity of the fluid;
-    \item $\mathbf{A}_v \in \mathbb{R}^{2N_v \times 2N_v}$ is the velocity energy weight matrix, used to calculate the physical size and kinetic energy of the velocity field.
-    \item $\mathbf{M}_p \in \mathbb{R}^{N_p \times N_p}$ is the pressure mass matrix that computes the spatial overlap of pressure basis functions.
-\end{itemize}
 
 \subsection{Discretization Proofs for Operators and Field Norms}
-Using the coordinate definitions above, we can systematically transform the three core components of the continuous inf-sup condition into algebraic matrix operations:
+Using the coordinate definitions above, we can transform the three core components of the continuous inf-sup condition into algebraic matrix operations. The first two have already been derived, so only the third one needs a derivation.
 
-\begingroup
-\small
-\begin{enumerate}
-    \raggedright
-    % Write out in Bx and By and then combine and v_x, v_y have to be used
-    \item $\begin{aligned}[t]
-        \displaystyle\int_{\Omega}q(\nabla \cdot v) \, d\Omega &= \left|
-        \begin{array}{ccc}
-            q(x,y)\approx \displaystyle\sum_{j=1}^{N_p}p_j\psi_j(x,y) & v_x(x,y)\approx \displaystyle\sum_{i=1}^{N_v}u^x_i\phi_i(x,y) & \frac{\partial v_x}{\partial x}\approx \displaystyle\sum_{i=1}^{N_v}u^x_i\frac{\partial}{\partial x}\phi_i(x,y)\\
-            v(x,y)=
-            \begin{bmatrix}
-               v_x(x,y) \\
-               v_y(x,y)  
-            \end{bmatrix} & v_y(x,y)\approx \displaystyle\sum_{i=1}^{N_v}u^y_i\phi_i(x,y) & \frac{\partial v_y}{\partial y}\approx \displaystyle\sum_{i=1}^{N_v}u^y_i\frac{\partial}{\partial y}\phi_i(x,y)
-        \end{array}\right| = \\[10pt]
-        &= \int_{\Omega}q(x,y) \left(
-        \begin{bmatrix}
-            \frac{\partial}{\partial x}\\
-            \frac{\partial}{\partial y}
-        \end{bmatrix}^T
-        \begin{bmatrix}
-            v_x(x,y) \\
-            v_y(x,y)
-        \end{bmatrix}
-        \right) \, d\Omega 
-        = \int_{\Omega} q(x,y)\left( \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} \right) \, d\Omega = \\[10pt]
-        &= \int_{\Omega} q(x,y)\frac{\partial v_x}{\partial x} \, d\Omega
-        + \int_{\Omega} q(x,y)\frac{\partial v_y}{\partial y} \, d\Omega = \\[10pt]
-        &= \int_{\Omega} \sum_{j=1}^{N_p}p_j\psi_j(x,y) \sum_{i=1}^{N_v}u^x_i\frac{\partial}{\partial x}\phi_i(x,y) \, d\Omega + \int_{\Omega} \sum_{j=1}^{N_p}p_j\psi_j(x,y) \sum_{i=1}^{N_v}u^y_i\frac{\partial}{\partial y}\phi_i(x,y) \, d\Omega = \\[10pt]
-        &= \left[\sum_{j=1}^{N_p}\sum_{i=1}^{N_v}p_j \cdot \int_{\Omega}\psi_j(x,y) \frac{\partial}{\partial x}\phi_i(x,y) \, d\Omega \cdot u^x_i \right] + \left[ \sum_{j=1}^{N_p}\sum_{i=1}^{N_v}p_j \cdot \int_{\Omega}\psi_j(x,y) \frac{\partial}{\partial y}\phi_i(x,y) \, d\Omega \cdot u^y_i \right] \\[10pt]
-        &= \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} p_j \left(B_x\right)_{ji} u^x_i + \sum_{j=1}^{N_p}\sum_{i=1}^{N_v} p_j\left(B_y\right)_{ji} u^y_i = \mathbf{p}^T \mathbf{B}_x \mathbf{u}_x + \mathbf{p}^T \mathbf{B}_y \mathbf{u}_y = \mathbf{p}^T \left[\mathbf{B}_x \quad \mathbf{B}_y\right]
-        \begin{bmatrix}
-            \mathbf{u}_x \\
-            \mathbf{u}_y
-        \end{bmatrix} = \\[10pt]
-        &=\mathbf{p}^T \mathbf{B} \mathbf{u}
-        \end{aligned}$
+\medskip
+\noindent\textbf{1.} The coupling term, see Section~\ref{sec:continuity}:
+\[
+\int_{\Omega} q\,(\nabla\cdot v)\,d\Omega = -\,b(v,q) = -\,\mathbf{p}^T\mathbf{B}\mathbf{u}.
+\]
+The sign is irrelevant here, since the supremum over $v$ is invariant under $v \to -v$.
 
-    \item $\begin{aligned}[t]
-    \|v\|_V &= \left( \displaystyle\int_{\Omega} \left( \|\nabla v_x\|^2 + \|\nabla v_y\|^2 \right) \, d\Omega \right)^{1/2}
-    = \left( \int_{\Omega} \left( \nabla v_x \cdot \nabla v_x + \nabla v_y \cdot \nabla v_y \right) \, d\Omega \right)^{1/2} =\\
-    &= 
-    \left|
-    \begin{array}{cc}
-         v_x(x,y) \approx \displaystyle\sum_{i=1}^{N_v}u_i^x\phi_i(x,y) & \nabla v_x(x,y) \approx \displaystyle\sum_{i=1}^{N_v}u_i^x\nabla\phi_i(x,y)\\[10pt]
-         \quad v_y(x,y) \approx \displaystyle\sum_{j=1}^{N_v}u_j^y\phi_j(x,y) & \nabla v_y(x,y) \approx \displaystyle\sum_{j=1}^{N_v}u_j^y\nabla\phi_j(x,y)
-    \end{array}
-    \right| =\\
-    &= \left( \displaystyle\int_{\Omega} \left(\sum_{i=1}^{N_v}u_i^x\nabla\phi_i(x,y) \cdot \sum_{j=1}^{N_v}u_j^x\nabla\phi_j(x,y) + \sum_{i=1}^{N_v}u_i^y\nabla\phi_i(x,y) \cdot \sum_{j=1}^{N_v}u_j^y\nabla\phi_j(x,y) \right) \, d\Omega \right)^{1/2} =\\
-    &= \left(\left[ \sum_{i=1}^{N_v}\sum_{j=1}^{N_v} u_i^x \cdot \displaystyle\int_{\Omega} \nabla\phi_i(x,y) \cdot \nabla\phi_j(x,y)\, d\Omega \cdot u_j^x\right] + \sum_{i=1}^{N_v}\sum_{j=1}^{N_v}\left[u_i^y\cdot \displaystyle\int_{\Omega} \nabla\phi_i(x,y) \cdot \nabla\phi_j(x,y)\, d\Omega \cdot u_j^y\right]\right)^{1/2} = \\[10pt]
-    &= \displaystyle\left(\left[ \sum_{i=1}^{N_v}\sum_{j=1}^{N_v} u_i^x A_{ij}  u_j^x\right] + \left[\sum_{i=1}^{N_v}\sum_{j=1}^{N_v}u_i^y A_{ij} u_j^y\right]\right)^{1/2} = \\[10pt]
-    &= \left(\mathbf{u_x}^T \mathbf{A} \mathbf{u_x} + \mathbf{u_y}^T \mathbf{A} \mathbf{u_y}\right)^{1/2} = \left(
-    \begin{bmatrix}
-        \mathbf{u_x}\\
-        \mathbf{u_y}
-    \end{bmatrix}^T
-    \left[
-    \begin{array}{cc}
-        \mathbf{A} & \mathbf{0} \\
-        \mathbf{0} & \mathbf{A}
-    \end{array}
-    \right]
-    \begin{bmatrix}
-        \mathbf{u_x}\\
-        \mathbf{u_y}
-    \end{bmatrix}
-    \right)^{1/2}
-    = \left(\mathbf{u}^T \mathbf{A}_v \mathbf{u}\right)^{1/2}
-    \end{aligned}$
-    
-    \item $\begin{aligned}[t]
-        \|q\|_Q &= \left( \int_{\Omega} q(x,y)^2 \, d\Omega \right)^{1/2} = \left|q(x,y) \approx \displaystyle\sum_{i=1}^{N_p}p_i\psi_i(x,y)\right|=\\
-        &= \left( \int_{\Omega} \sum_{i=1}^{N_p}p_i\psi_i(x,y) \cdot \sum_{j=1}^{N_p}p_j\psi_j(x,y)\, d\Omega \right)^{1/2} = \left( \int_{\Omega} \sum_{i=1}^{N_p}\sum_{j=1}^{N_p}p_i p_j\psi_j(x,y)\psi_i(x,y)\, d\Omega \right)^{1/2} = \\
-        &= \left( \sum_{i=1}^{N_p}\sum_{j=1}^{N_p} p_i \cdot \left(\int_{\Omega} \psi_j(x,y)\psi_i(x,y)\, d\Omega\right) \cdot p_j\right)^{1/2} = \left( \sum_{i=1}^{N_p}\sum_{j=1}^{N_p} p_i \cdot \left(M_p\right)_{ij} \cdot p_j\right)^{1/2} = \left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{1/2}
-    \end{aligned}$
-\end{enumerate}
-\normalsize
+\medskip
+\noindent\textbf{2.} The velocity norm, see Section~\ref{sec:stiffness_matrix}: since $a(\mathbf{u},\mathbf{u}) = \mathbf{u}^T\mathbf{A}_v\mathbf{u}$,
+\[
+|v|_X = \left(\mathbf{u}^T\mathbf{A}_v\mathbf{u}\right)^{1/2}.
+\]
+
+\medskip
+\noindent\textbf{3.} The pressure norm. Using the expansion $q = \sum_{i=1}^{N_p} p_i\psi_i(x,y)$, we have
+\[
+\begin{aligned}
+\|q\|_Q^2 &= \int_{\Omega} q(x,y)^2 \, d\Omega 
+= \int_{\Omega} \sum_{i=1}^{N_p} p_i\psi_i(x,y) \sum_{j=1}^{N_p} p_j\psi_j(x,y) \, d\Omega \\[6pt]
+&= \sum_{i=1}^{N_p}\sum_{j=1}^{N_p} p_i \underbrace{\int_{\Omega} \psi_j(x,y)\psi_i(x,y)\, d\Omega}_{=\,(\mathbf{M}_p)_{ij}} \, p_j
+= \mathbf{p}^T\mathbf{M}_p\mathbf{p},
+\end{aligned}
+\]
+and therefore $\|q\|_Q = \left(\mathbf{p}^T\mathbf{M}_p\mathbf{p}\right)^{1/2}$.
 
 \subsection{The Final Discrete Matrix Form}
 By substituting our three derived algebraic expressions directly back into the continuous supremum framework, the continuous inf-sup condition simplifies into its final, discrete matrix form:
@@ -1213,81 +1299,65 @@ By substituting our three derived algebraic expressions directly back into the c
 \inf_{\mathbf{p} \not= \mathbf{0}} \space \sup_{\mathbf{u} \not= \mathbf{0}} \left(\frac{\mathbf{p}^T \mathbf{B} \mathbf{u}}{\left(\mathbf{u}^T \mathbf{A}_v \mathbf{u}\right)^{1/2} \cdot \left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{1/2}}\right) \ge \beta \\[10pt]
 \]
 
-This discrete fraction acts as a normalized compatibility test, using $\mathbf{A}_v$ and $\mathbf{M}_p$ to ensure that the fields are measured by their true physical sizes rather than arbitrary numbers. Because calculating a nested maximum and minimum over thousands of mesh nodes is impossible for a computer, we must use a mathematical shortcut to transform this fraction into a simple matrix eigenvalue problem.
+This discrete fraction acts as a normalized compatibility test, using $\mathbf{A}_v$ and $\mathbf{M}_p$ to ensure that the fields are measured by their true physical sizes rather than arbitrary numbers. Because calculating a nested maximum and minimum over thousands of mesh nodes is impossible for a computer, we use a mathematical argument to transform this fraction into a simple matrix eigenvalue problem.
 
 \subsection{Solving the Optimization Problem}
-The optimization problem is of the following appearence:
+The optimization problem is of the following form:
 
 \[
-\min_{\mathbf{p} \not= \mathbf{0}} \space \max_{\mathbf{u} \not= \mathbf{0}} \left(\frac{\mathbf{p}^T \mathbf{B} \mathbf{u}}{\left(\mathbf{u}^T \mathbf{A}_v \mathbf{u}\right)^{1/2} \cdot \left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{1/2}}\right)\\[10pt]
+\min_{\mathbf{p} \not= \mathbf{0}} \space \max_{\mathbf{u} \not= \mathbf{0}} \left(\frac{\mathbf{p}^T \mathbf{B} \mathbf{u}}{\left(\mathbf{u}^T \mathbf{A}_v \mathbf{u}\right)^{1/2} \cdot \left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{1/2}}\right)
 \]
 
-We start with the maximization of with respect to $\mathbf{u}$:
+We start with the maximization with respect to $\mathbf{u}$. Since $\mathbf{A}_v$ is symmetric positive definite, it has a 
+symmetric positive definite square root, $\mathbf{A}_v = \mathbf{A}_v^{\frac{1}{2}}\mathbf{A}_v^{\frac{1}{2}}$. Using the 
+substitution
+\[
+\mathbf{w} = \mathbf{A}_v^{\frac{1}{2}} \mathbf{u}, \qquad \mathbf{u} = \mathbf{A}_v^{-\frac{1}{2}} \mathbf{w},
+\]
+and the fact that for any fixed vector $\mathbf{x}$ the maximum of $\frac{\mathbf{x}^T \mathbf{a}}{\|\mathbf{a}\|_2}$ over 
+$\mathbf{a} \ne \mathbf{0}$ is attained for $\mathbf{a} = c\,\mathbf{x}$, $c>0$, and equals $\|\mathbf{x}\|_2$, we derive the following:
 
 \small
 \begin{align*}
     \max_{\mathbf{u} \not= \mathbf{0}} \left(\frac{\mathbf{p}^T \mathbf{B} \mathbf{u}}{\left(\mathbf{u}^T \mathbf{A}_v \mathbf{u}\right)^{\frac{1}{2}} \cdot \left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{\frac{1}{2}}}\right) 
-    &= \frac{1}{\left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{\frac{1}{2}}} \max_{\mathbf{u} \not= \mathbf{0}} \left(\frac{\mathbf{p}^T \mathbf{B} \mathbf{u}}{\left(\mathbf{u}^T \mathbf{A}_v \mathbf{u}\right)^{\frac{1}{2}}}\right) = \left|
-    \begin{array}{c}
-       \mathbf{A}_v = \mathbf{A}_v^{\frac{1}{2}}\mathbf{A}_v^{\frac{1}{2}}\\
-       \mathbf{w} = \mathbf{A}_v^{\frac{1}{2}} \mathbf{u}, \quad \mathbf{u} = \mathbf{A}_v^{-\frac{1}{2}} \mathbf{w}
-    \end{array}
-    \right| = \\[10pt]
+    &= \frac{1}{\left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{\frac{1}{2}}} \max_{\mathbf{u} \not= \mathbf{0}} \left(\frac{\mathbf{p}^T \mathbf{B} \mathbf{u}}{\left(\mathbf{u}^T \mathbf{A}_v \mathbf{u}\right)^{\frac{1}{2}}}\right) = \\[10pt]
     &= \frac{1}{\left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{\frac{1}{2}}} 
     \max_{\mathbf{w} \not= \mathbf{0}} \left(\frac{\mathbf{p}^T \mathbf{B} \left(\mathbf{A}_v^{-\frac{1}{2}} \mathbf{w}\right)}{\left(\left(\mathbf{A}_v^{-\frac{1}{2}} \mathbf{w}\right)^T \mathbf{A}_v \left(\mathbf{A}_v^{-\frac{1}{2}} \mathbf{w}\right)\right)^{\frac{1}{2}}}\right) = \\[10pt]
     &= \frac{1}{\left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{\frac{1}{2}}} 
     \max_{\mathbf{w} \not= \mathbf{0}} \left(\frac{\mathbf{p}^T \mathbf{B} \mathbf{A}_v^{-\frac{1}{2}} \mathbf{w}}{\left( \mathbf{w}^T \mathbf{A}_v^{-\frac{1}{2}} \mathbf{A}_v^{\frac{1}{2}} \mathbf{A}_v^{\frac{1}{2}} \mathbf{A}_v^{-\frac{1}{2}} \mathbf{w}\right)^{\frac{1}{2}}}\right) = \\[10pt]
     &= \frac{1}{\left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{\frac{1}{2}}} 
     \max_{\mathbf{w} \not= \mathbf{0}} \frac{\left( \mathbf{A}_v^{-\frac{1}{2}} \mathbf{B}^T \mathbf{p} \right)^T \mathbf{w}}{\|\mathbf{w}\|_2}
-    = \left| 
-    \begin{array}{c}
-        \mathbf{a} = c \mathbf{x}\\
-        \displaystyle
-        \max_{\mathbf{a} \ne \mathbf{0}}\frac{\mathbf{x}^T \mathbf{a}}{\|\mathbf{a}\|_2} =
-        \displaystyle 
-        \max_{\mathbf{x} \ne \mathbf{0}}\frac{c \mathbf{x}^T \mathbf{x}}{c\|\mathbf{x}\|_2}
-        =\|\mathbf{x}\|_2         
-    \end{array}
-    \right| = \\[10pt]
-    &= \frac{1}{\left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{\frac{1}{2}}}
+    = \frac{1}{\left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{\frac{1}{2}}}
    \lVert\mathbf{A}_v^{-\frac{1}{2}} \mathbf{B}^T \mathbf{p}\rVert_2
 \end{align*}
 \normalsize
 
-With the maximization out of the way it is now possible to minimize over pressure $\mathbf{p}$:
+With the maximization out of the way it is now possible to minimize over the pressure $\mathbf{p}$. Since the square 
+root is monotone, we may equivalently minimize the square of the expression. Using the substitution
+\[
+\mathbf{q} = \mathbf{M}_p^{1/2}\mathbf{p}, \qquad \mathbf{p} = \mathbf{M}_p^{-1/2}\mathbf{q},
+\]
+we transform the generalized Rayleigh quotient $R(\mathbf{A}, \mathbf{B}; \mathbf{x}) = \frac{\mathbf{x}^T\mathbf{A}\mathbf{x}}{\mathbf{x}^T\mathbf{B}\mathbf{x}}$ 
+into the standard Rayleigh quotient
+\[
+R(\mathbf{K};\mathbf{x}) = \frac{\mathbf{x}^T\mathbf{K}\mathbf{x}}{\mathbf{x}^T\mathbf{x}}, \qquad 
+\mathbf{K} = \mathbf{M}_p^{-1/2}\mathbf{B}\mathbf{A}_v^{-1}\mathbf{B}^T\mathbf{M}_p^{-1/2},
+\]
+whose minimum is the smallest eigenvalue of $\mathbf{K}$. This gives:
 
 \small
 \begin{align*}
-    \min_{\mathbf{p} \ne \mathbf{0}} \frac{
-   \lVert\mathbf{A}_v^{-\frac{1}{2}} \mathbf{B}^T \mathbf{p}\rVert_2 }{\left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{\frac{1}{2}}}
-   \quad
-   &\longrightarrow\quad
    \left(\min_{\mathbf{p} \ne \mathbf{0}} \frac{
    \lVert\mathbf{A}_v^{-\frac{1}{2}} \mathbf{B}^T \mathbf{p}\rVert_2 }{\left(\mathbf{p}^T \mathbf{M}_p \mathbf{p}\right)^{\frac{1}{2}}}
    \right)^2
-   = \min_{\mathbf{p} \ne \mathbf{0}} \frac{
-   \left(\mathbf{A}_v^{-\frac{1}{2}} \mathbf{B}^T \mathbf{p}\right)^T \left(\mathbf{A}_v^{-\frac{1}{2}} \mathbf{B}^T \mathbf{p}\right)}{\mathbf{p}^T \mathbf{M}_p \mathbf{p}} = \\[10pt]
    &= \min_{\mathbf{p} \ne \mathbf{0}} \frac{
+   \left(\mathbf{A}_v^{-\frac{1}{2}} \mathbf{B}^T \mathbf{p}\right)^T \left(\mathbf{A}_v^{-\frac{1}{2}} \mathbf{B}^T \mathbf{p}\right)}{\mathbf{p}^T \mathbf{M}_p \mathbf{p}} 
+   = \min_{\mathbf{p} \ne \mathbf{0}} \frac{
    \mathbf{p}^T\mathbf{B}\mathbf{A}_v^{-\frac{1}{2}}\mathbf{A}_v^{-\frac{1}{2}} \mathbf{B}^T \mathbf{p}}{\mathbf{p}^T \mathbf{M}_p \mathbf{p}}
-   = \min_{\mathbf{p} \ne \mathbf{0}} \frac{\mathbf{p}^T\left(\mathbf{B}\mathbf{A}_v^{-1}\mathbf{B}^T\right)\mathbf{p}}{\mathbf{p}^T \mathbf{M}_p \mathbf{p}} 
-   = 
-   \left|
-   \begin{array}{c}
-        R(\mathbf{A}, \mathbf{B}; \mathbf{x}) = \frac{\mathbf{x}^T\mathbf{A}\mathbf{x}}{\mathbf{x}^T\mathbf{B}\mathbf{x}} \\[5pt]
-        \mathbf{q} = \mathbf{M}_p^{1/2}\mathbf{p} \\
-        \mathbf{p} = \mathbf{M}_p^{-1/2}\mathbf{q}
-   \end{array}
-   \right| = \\[10pt]
+   = \min_{\mathbf{p} \ne \mathbf{0}} \frac{\mathbf{p}^T\left(\mathbf{B}\mathbf{A}_v^{-1}\mathbf{B}^T\right)\mathbf{p}}{\mathbf{p}^T \mathbf{M}_p \mathbf{p}} = \\[10pt]
    &= \min_{\mathbf{q} \ne \mathbf{0}} \frac{\left(\mathbf{M}_p^{-1/2}\mathbf{q} \right)^T\left(\mathbf{B}\mathbf{A}_v^{-1}\mathbf{B}^T\right)\left(\mathbf{M}_p^{-1/2}\mathbf{q} \right)}{\left(\mathbf{M}_p^{-1/2}\mathbf{q} \right)^T \mathbf{M}_p \left(\mathbf{M}_p^{-1/2}\mathbf{q} \right)} 
-   = \min_{\mathbf{q} \ne \mathbf{0}} \frac{\mathbf{q}^T\left(\mathbf{M}_p^{-1/2}\mathbf{B}\mathbf{A}_v^{-1}\mathbf{B}^T\mathbf{M}_p^{-1/2}\right)\mathbf{q}}{\mathbf{q}^T\mathbf{q}} = \\[10pt]  
-   &= \left|
-   \begin{array}{c}
-        \text{Rayleigh quotient:}\\
-        R(\mathbf{K};\mathbf{x}) = \frac{\mathbf{x}^T\mathbf{K}\mathbf{x}}{\mathbf{x}^T\mathbf{x}}\\[5pt]
-        \mathbf{K} = \mathbf{M}_p^{-1/2}\mathbf{B}\mathbf{A}_v^{-1}\mathbf{B}^T\mathbf{M}_p^{-1/2}
-   \end{array}
-   \right| 
-   = \min_{\mathbf{q} \ne \mathbf{0}} R(\mathbf{K};\mathbf{q}) 
+   = \min_{\mathbf{q} \ne \mathbf{0}} \frac{\mathbf{q}^T\left(\mathbf{M}_p^{-1/2}\mathbf{B}\mathbf{A}_v^{-1}\mathbf{B}^T\mathbf{M}_p^{-1/2}\right)\mathbf{q}}{\mathbf{q}^T\mathbf{q}} = \\[10pt]
+   &= \min_{\mathbf{q} \ne \mathbf{0}} R(\mathbf{K};\mathbf{q}) 
    = \lambda_{min}\left(\mathbf{K}\right)
 \end{align*}
 \normalsize
@@ -1353,8 +1423,8 @@ Substituting these block matrices into our eigenvalue problem yields the fully e
 The minimum eigenvalue $\lambda_{\min}$ serves as a direct numerical test for the stability of our chosen velocity and pressure finite element grids. To verify if a grid combination satisfies the discrete inf-sup condition, we look at how $\lambda_{\min}$ behaves as the mesh is refined:
 
 \begin{itemize}
-    \item \textbf{Stable Elements:} If the chosen grid pair is stable, $\lambda_{\min}$ will level off and remain strictly greater than a positive constant ($\lambda_{\min} \ge \beta^2 > 0$) even on very fine meshes, ensuring stability of the mixed finite element discretization.
-    \item \textbf{Unstable Elements:} If the grid pair is unstable, $\lambda_{\min}$ will continuously drop toward zero as the mesh size decreases. This acts as a clear warning that the simulation will suffer from spurious pressure oscillations.
+    \item \textbf{Stable Elements:} If the chosen pair of function spaces is stable, $\lambda_{\min}$ will level off and remain strictly greater than a positive constant ($\lambda_{\min} \ge \beta^2 > 0$) even on very fine meshes, ensuring stability of the mixed finite element discretization.
+    \item \textbf{Unstable Elements:} If the pair of function spaces is unstable, $\lambda_{\min}$ will continuously drop toward zero as the mesh size decreases. This acts as a clear warning that the simulation will suffer from spurious pressure oscillations.
 \end{itemize}
 
 
@@ -1366,13 +1436,14 @@ To check our results numerically we will have to construct the pressure mass mat
     = \int_{\Omega} \psi_j(x,y)\psi_i(x,y) \, d\Omega 
     &= \sum_T \int_{T} \psi_j(x,y)\psi_i(x,y) dxdy
     = \sum_T \int_{\hat{T}} \hat\psi_j(\xi_1,\xi_2)\hat\psi_i(\xi_1,\xi_2) \left|\mathbf{J}_T\right| \, d\xi_1d\xi_2\\[10pt]
-    &= \sum_T \left|\mathbf{J}_T\right| \int_{\hat{T}} \hat\psi_j \hat\psi_i \, d\xi_1d\xi_2
+    &= \sum_T \left|\mathbf{J}_T\right| \underbrace{\int_{\hat{T}} \hat\psi_j \hat\psi_i \, d\xi_1d\xi_2}_{=: (M_p^{(T)})_{ij}}
 \end{align*}
 
-We can now turn to the local mass matrix:
+Using the basis functions from before, namely:
+$\hat{\psi}_1 = 1 - \xi_1 - \xi_2, \ \hat{\psi}_2 = \xi_1, \ \hat{\psi}_3 = \xi_2$, we can now turn to the local mass matrix:
 
 \begin{align*}
-    \mathbf{M}_p^{loc}
+    \mathbf{M}_p^{(T)}
     &= \left|\mathbf{J}_T\right| \int_{\hat{T}} \hat\psi_j \hat\psi_i \, d\xi_1d\xi_2 
     = \left|\mathbf{J}_T\right| \int_{\hat{T}}
     \begin{bmatrix} 
@@ -1388,13 +1459,7 @@ We can now turn to the local mass matrix:
         \hat{\psi}_3\hat{\psi}_3 
     \end{bmatrix}
     \, d\xi_1d\xi_2 
-    = \left| 
-    \begin{array}{l}
-         \hat{\psi}_1 = 1 - \xi_1 - \xi_2 \\
-         \hat{\psi}_2 = \xi_1 \\
-         \hat{\psi}_3 = \xi_2
-    \end{array} 
-    \right| = \\[15pt]
+    =  \\[15pt]
     &= \left|\mathbf{J}_T\right| \int_{0}^{1}\int_{0}^{1-\xi_1}      
     \begin{bmatrix}
     \displaystyle
@@ -1453,8 +1518,8 @@ Table~\ref{tab:lbb_verification} and Figure~\ref{fig:lbb_verification} show that
 the minimum eigenvalue $\lambda_{\min}$ drops slightly from 0.7047 to 0.6522 (corresponding to an inf-sup constant $\beta$ 
 decreasing from 0.8394 to 0.8076). The successive differences ($\Delta\lambda_{\min}$) decrease rapidly toward zero, 
 indicating that the eigenvalue approaches a strictly positive limiting value ($\lambda_\infty \approx 0.6522$) rather than 
-decaying toward zero. This behavior provides clear, practical proof that our $P_1$-iso-$P_1$ setup is numerically stable 
-and successfully satisfies the discrete LBB condition.
+decaying toward zero. This behavior provides clear numerical evidence that our $P_1$-iso-$P_1$ setup is numerically stable 
+and satisfies the discrete LBB condition.
 
 \begin{figure}[H]
     \centering
@@ -1471,7 +1536,7 @@ In this section, we validate our $P_1\text{-iso-}P_1$ finite element solver usin
 
 \subsection*{Exchanger Device}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \captionsetup{font=small}
     
@@ -1516,6 +1581,8 @@ is a direct mathematical consequence of the point-symmetric geometry of the exch
 kinematic reversibility of linear, inertia-free Stokes flow.
 
 \subsubsection*{Vorticity and the Determinant of the Velocity Gradient}
+
+The vorticity is given via the formula:
 
 \[
 \omega|_T 
@@ -1591,7 +1658,7 @@ dark blue blobs remain clearly visible, confirming the presence of the slow-movi
 Finally, a closer inspection of the geometry reveals circular rotation pockets nestled deep 
 within the inner corners of the device. Visible across all ten internal corners, these localized 
 small circular shapes indicate secondary corner eddies (Moffatt vortices). They naturally form as low-energy 
-fluid becomes permanently trapped within the highly constrained $90^\circ$ boundaries.
+fluid becomes permanently trapped within the highly constrained $90^\circ$ corners.
 
 \subsection*{Winding Pipe}
 The \textit{Winding Pipe} models an internal distribution manifold containing geometric obstacles designed to alter 
@@ -1600,7 +1667,7 @@ flow paths. This setup presents a challenging test case for mass conservation pr
 \begin{figure}[H]
     \centering
     \captionsetup{font=small}
-    \includegraphics[width=1\textwidth]{full-order_model/main_mesh_Velocity_and_Pressure_SideBySide.png}
+    \includegraphics[width=0.63\textwidth]{full-order_model/main_mesh_Velocity_and_Pressure_SideBySide.png}
     \caption{Stokes flow simulation inside the \textit{Winding Pipe} domain.}
     \label{fig:winding_pipe_full}
 \end{figure}
@@ -1662,23 +1729,13 @@ and
 \mathbf{p}_{\mathrm{emb}} - \mathbf{p}_{\mathrm{ref}}.
 \]
 
-Their discrete \(L^2\)-norms were evaluated using the mass matrices corresponding to the fine ($\mathbf{u}$) 
-and coarse ($p$) spaces on the reference mesh,
-
+Their discrete $L^2$-norms were evaluated on the reference mesh as
 \[
-\|\mathbf{e}_u\|_{L^2(\Omega)}
-=
-\sqrt{\mathbf{e}_{u_x}^{T} \mathbf{M}_{\mathbf{u}} \mathbf{e}_{u_x} 
-+
-\mathbf{e}_{u_y}^{T} \mathbf{M}_{\mathbf{u}} \mathbf{e}_{u_y}},
+\|e_u\|_{L^2(\Omega)} = \sqrt{\mathbf{e}_{u_x}^T \mathbf{M}_v \mathbf{e}_{u_x} + \mathbf{e}_{u_y}^T \mathbf{M}_v \mathbf{e}_{u_y}},
+\qquad
+\|e_p\|_{L^2(\Omega)} = \sqrt{\mathbf{e}_p^T \mathbf{M}_p \mathbf{e}_p},
 \]
-and
-\[
-\|\mathbf{e}_p\|_{L^2(\Omega)}
-=
-\sqrt{\mathbf{e}_{p}^{T} \mathbf{M}_{p} \mathbf{e}_{p}
-}.
-\]
+where $\mathbf{M}_v$ is the velocity mass matrix on the fine mesh, defined analogously to $\mathbf{M}_p$, with the basis functions $\phi_i$ in place of $\psi_i$.
 
 Finally, the experimental convergence rates were estimated from two consecutive refinement levels according to
 \[
@@ -1732,6 +1789,18 @@ of $r_u = 2.153$. Similarly, the dashed red line representing the pressure error
 decay throughout all refinement levels ($L_0$–$L_6$), finalizing at a rate of $r_p = 1.094$. The clear, stable slopes of 
 both curves reveal the predictable, optimal asymptotic performance—$\mathcal{O}(h^2)$ for velocity and 
 $\mathcal{O}(h^1)$ for pressure.
+
+\paragraph{Remark.} For the velocity, the error is more naturally measured in the $H^1$-norm, which is the 
+norm of the space $X$. It is obtained by adding the stiffness matrix $\mathbf{A}$, assembled 
+with $\nu = 1$, to the mass matrix:
+\[
+\|e_u\|_{H^1(\Omega)} 
+= \sqrt{\mathbf{e}_{u_x}^T (\mathbf{M}_v + \mathbf{A}_v)\, \mathbf{e}_{u_x} + \mathbf{e}_{u_y}^T (\mathbf{M}_v + \mathbf{A}_v)\, \mathbf{e}_{u_y}}
+= \left( \|e_u\|_{L^2(\Omega)}^2 + \|\nabla e_u\|_{L^2(\Omega)}^2 \right)^{1/2}.
+\]
+For piecewise linear velocity elements, the expected convergence rates are $\mathcal{O}(h^2)$ in the 
+$L^2$-norm and $\mathcal{O}(h)$ in the $H^1$-norm, while for the pressure an $L^2$ rate of $\mathcal{O}(h)$ 
+is expected.
 
 %-------------------------------------------------------------------
 
@@ -1809,17 +1878,17 @@ $\nu(\mathbf{x};\boldsymbol\mu)$ propagates directly to the global stiffness mat
 \[
 \begin{aligned}
     \mathbf{A}(\boldsymbol\mu)
-    &= \sum_{T \in \mathcal{T}_h} \nu(\mathbf{x}_T;\boldsymbol\mu)\, \mathbf{A}^{loc}_T
-    = \sum_{T \in \mathcal{T}_h} \left( \sum_{k=1}^{5}\mu_k\,\psi_{k}(\mathbf{x}_T) \right) \mathbf{A}^{loc}_T 
-    = \sum_{k=1}^{5}\mu_k \sum_{T \in \mathcal{T}_h} \psi_{k}(\mathbf{x}_T)\,\mathbf{A}^{loc}_T \\[8pt]
+    &= \sum_{T \in \mathcal{T}_h} \nu(\mathbf{x}_T;\boldsymbol\mu)\, \mathbf{A}^{(T)}
+    = \sum_{T \in \mathcal{T}_h} \left( \sum_{k=1}^{5}\mu_k\,\psi_{k}(\mathbf{x}_T) \right) \mathbf{A}^{(T)} 
+    = \sum_{k=1}^{5}\mu_k \sum_{T \in \mathcal{T}_h} \psi_{k}(\mathbf{x}_T)\,\mathbf{A}^{(T)} \\[8pt]
     &= \sum_{k=1}^{5}\mu_k\, \mathbf{A}_k,
 \end{aligned}
 \]
 
-where $\mathbf{A}^{loc}_T$ denotes the element stiffness matrix scattered into the global index set (the same
+\noindent where $\mathbf{A}^{(T)}$ denotes the element stiffness matrix scattered into the global index set (the same
 local matrix as in Section~\ref{sec:stiffness_matrix}, but with the viscosity factor left out), and
 \[
-\mathbf{A}_k := \sum_{T \in \mathcal{T}_h} \psi_{k}(\mathbf{x}_T)\,\mathbf{A}^{loc}_T
+\mathbf{A}_k := \sum_{T \in \mathcal{T}_h} \psi_{k}(\mathbf{x}_T)\,\mathbf{A}^{(T)}
 \]
 is entirely independent of $\boldsymbol\mu$. Each $\mathbf{A}_k$ is obtained by running the ordinary assembly
 routine once with $\psi_k$ itself substituted in place of the viscosity field, so five parameter-independent
@@ -1858,7 +1927,7 @@ Next, by exploiting the affine decomposition of the viscous operator,
 A(\boldsymbol{\mu}) = \sum_{k=1}^5 \mu_k A_k,
 \]
 
-we eliminate the computationally prohibitive requirement of generating and storing $n_s$ dense spatial viscosity fields, and instead assemble the global stiffness matrix for any configuration via a scalar combination of the five precomputed operators $A_k$.
+\noindent we eliminate the computationally prohibitive requirement of generating and storing $n_s$ dense spatial viscosity fields, and instead assemble the global stiffness matrix for any configuration via a scalar combination of the five precomputed operators $A_k$.
 
 The full-order saddle-point system was then solved for each $\boldsymbol{\mu}^{(i)} \in \Xi$ utilizing a \textit{parallelized computational framework} distributed across 10 CPU cores to obtain 
 $\{ (\mathbf{u}_h(\boldsymbol{\mu}^{(1)}), p_h(\boldsymbol{\mu}^{(1)})), \dots, (\mathbf{u}_h(\boldsymbol{\mu}^{(n_s)}), p_h(\boldsymbol{\mu}^{(n_s)})) \}$. Aggregating these discrete solutions produces the global snapshot matrices $\mathbf{S}_{u_x}, \mathbf{S}_{u_y} \in \mathbb{R}^{N_v \times n_s}$ and $\mathbf{S}_p \in \mathbb{R}^{N_p \times n_s}$. To be more specific:
@@ -1885,9 +1954,9 @@ The total velocity snapshot matrix $\mathbf{S}_u$ is also introduced to make the
 
 Although the full-order $P_1$-iso-$P_1$ discretization satisfies the discrete inf-sup condition, this property is not automatically inherited by independently constructed reduced velocity and pressure spaces. A reduced basis obtained solely by applying \textit{proper orthogonal decomposition} (POD) separately to the velocity and pressure snapshots may violate the discrete LBB condition at the reduced level, producing an \textit{unstable reduced-order model} even though the full-order spaces it was built from are themselves stable.
 
-Stability is recovered by enriching the reduced velocity space with \textit{supremizer modes}, which are derived as follows.
+Stability is recovered by enriching the reduced velocity space with \textit{supremizer modes} (see \cite[Sect.~9.3]{quarteroni2016}), which are derived as follows.
 
-For a given pressure field $q \in Q$, the velocity supremizer $t \in V$ maximizes the discrete velocity-pressure divergence coupling $\int_\Omega q \, (\nabla \cdot v) \, d\Omega$. By the Riesz representation theorem, $t$ uniquely satisfies the variational problem:
+For a given pressure field $q \in Q$, the velocity supremizer $t \in X$ maximizes the discrete velocity-pressure divergence coupling $\int_\Omega q \, (\nabla \cdot v) \, d\Omega$. By the Riesz representation theorem \cite[Theorem~A.2]{quarteroni2016}, $t$ uniquely satisfies the variational problem:
 
 \begin{tcolorbox}[
     colframe=ForestGreen, 
@@ -1899,7 +1968,7 @@ For a given pressure field $q \in Q$, the velocity supremizer $t \in V$ maximize
 \end{center}
 \end{tcolorbox}
 
-$t$, test functions $v$, and pressure $q$ can be expanded in terms of their finite element basis functions and later substituted back into the variational problem: 
+The supremizers $t$, test functions $v$, and pressure $q$ can be expanded in terms of their finite element basis functions and later substituted back into the variational problem: 
 \[
 t = \sum_{j=1}^{2N_v} \mathbf{t}_j \boldsymbol{\phi}_j, \qquad 
 v = \sum_{i=1}^{2N_v} \mathbf{v}_i \boldsymbol{\phi}_i, \qquad 
@@ -1910,27 +1979,27 @@ q = \sum_{k=1}^{N_p} \mathbf{p}_k \boldsymbol{\psi}_k, \qquad
 \begin{aligned}    
 \sum_{i=1}^{2N_v} \sum_{j=1}^{2N_v} \mathbf{v}_i \left( \int_\Omega \nabla \boldsymbol{\phi}_i : \nabla \boldsymbol{\phi}_j \, d\Omega \right) \mathbf{t}_j 
 &= \sum_{i=1}^{2N_v} \sum_{k=1}^{N_p} \mathbf{v}_i \left( \int_\Omega \boldsymbol{\psi}_k (\nabla \cdot \boldsymbol{\phi}_i) \, d\Omega \right) \mathbf{p}_k \\[15pt]
-\mathbf{v}^T \mathbf{X}_u \mathbf{t} 
-&= \mathbf{v}^T \mathbf{B}_h^T \mathbf{p}
+\mathbf{v}^T \mathbf{A}_{vD} \mathbf{t} 
+&= \mathbf{v}^T \mathbf{B}_{hD}^T \mathbf{p}
 \end{aligned}
 \]
 
 Since this relation holds for arbitrary $\mathbf{v}$, we obtain the discrete system
 \[
-\mathbf{X}_u \mathbf{t} = \mathbf{B}_h^T \mathbf{p} \implies \mathbf{t} = \mathbf{X}_u^{-1} \mathbf{B}_h^T \mathbf{p}.
+\mathbf{A}_{vD} \mathbf{t} = \mathbf{B}_{hD}^T \mathbf{p} \implies \mathbf{t} = \mathbf{A}_{vD}^{-1} \mathbf{B}_{hD}^T \mathbf{p}.
 \]
 
 Now, for every pressure snapshot $\mathbf{p}_h(\boldsymbol\mu^{(k)})$, $k=1,\dots,n_s$, the corresponding algebraic supremizer
 solution $\mathbf{t}^{(k)}$ is obtained by solving the auxiliary linear system
 
 \[
-\mathbf{X}_u\, \mathbf{t}^{(k)} = \mathbf{B}_h^T\, \mathbf{p}_h(\boldsymbol\mu^{(k)}), \, \qquad \text{where:} \quad
-\mathbf{B}_h^T = 
+\mathbf{A}_{vD}\, \mathbf{t}^{(k)} = \mathbf{B}_{hD}^T\, \mathbf{p}_h(\boldsymbol\mu^{(k)}), \, \qquad \text{where:} \quad
+\mathbf{B}_{D}^T = 
 \begin{bmatrix}
     \mathbf{B}_{xD}^T \\[7pt]
     \mathbf{B}_{yD}^T
 \end{bmatrix}, \quad
-\mathbf{X}_u = \begin{bmatrix}
+\mathbf{A}_{vD} = \begin{bmatrix}
     \mathbf{A}_{D} & \mathbf{0} \\[7pt]
     \mathbf{0}     & \mathbf{A}_{D}
 \end{bmatrix}.
@@ -1939,23 +2008,23 @@ solution $\mathbf{t}^{(k)}$ is obtained by solving the auxiliary linear system
 \vspace{1em}
 By first constructing the global saddle-point matrix $\mathbf{K}$ with unit viscosity ($\nu = 1$) and enforcing homogeneous Dirichlet boundary conditions, the required operators are extracted directly via matrix slicing. Slicing rows $[0, 2N_v)$ from $\mathbf{K}$ yields a rectangular matrix with the corresponding needed operators: 
 \begin{itemize}
-    \item the velocity block operator $\mathbf{X}_u = \mathbf{K}[0:2N_v, \, 0:2N_v] \in \mathbb{R}^{2N_v\times 2N_v}$,
-    \item the discrete gradient block $\mathbf{B}_h^T = \mathbf{K}[0:2N_v, \, 2N_v:2N_v+N_p] \in \mathbb{R}^{2N_v\times N_p}$.
+    \item the velocity block operator $\mathbf{A}_{vD} = \mathbf{K}[0:2N_v, \, 0:2N_v] \in \mathbb{R}^{2N_v\times 2N_v}$,
+    \item the discrete gradient block $\mathbf{B}_{hD}^T = \mathbf{K}[0:2N_v, \, 2N_v:2N_v+N_p] \in \mathbb{R}^{2N_v\times N_p}$.
 \end{itemize}
 Because both matrices are extracted from the exact same Dirichlet-corrected rows of $\mathbf{K}$, they naturally inherit identical boundary treatments. This approach directly reuses the existing Stokes assembly pipeline while keeping the underlying computations explicit and transparent.
 
-Critically, $\mathbf{X}_u$ is assembled only once at $\nu = 1$, rather than at the viscosity described by parameter vector $\boldsymbol\mu^{(k)}$ of each snapshot. Since the discrete gradient matrix $\mathbf{B}_h^T$ depends solely on geometry and carries no viscosity dependence, computing the supremizer solutions $\mathbf{t} = \mathbf{X}_u^{-1}\mathbf{B}_h^T\mathbf{p}$ involves a single, parameter-independent matrix inverse $\mathbf{X}_u^{-1}$, applicable unchanged to every pressure snapshot regardless of which $\boldsymbol\mu^{(k)}$ produced it.
+Critically, $\mathbf{A}_{vD}$ is assembled only once at $\nu = 1$, rather than at the viscosity described by parameter vector $\boldsymbol\mu^{(k)}$ of each snapshot. Since the discrete gradient matrix $\mathbf{B}_{hD}^T$ depends solely on geometry and carries no viscosity dependence, every supremizer $\mathbf{t}^{(k)}$ is the solution of a linear system with the same, parameter-independent matrix $\mathbf{A}_{vD}$, regardless of which $\boldsymbol\mu^{(k)}$ produced the pressure snapshot. Only the right-hand side changes from snapshot to snapshot.
 
 Collecting these linear solves over the full snapshot set yields the multi-column global system:
 
 \[
-\mathbf{X}_u \mathbf{S}_t = \mathbf{B}_h^{T}\mathbf{S}_p.
+\mathbf{A}_{vD} \mathbf{S}_t = \mathbf{B}_{hD}^{T}\mathbf{S}_p.
 \]
 
-In practice, rather than computing an explicit inverse, $\mathbf{X}_u$ is converted to CSC format and its sparse LU factorization is computed once. The complete multi-column right-hand side matrix $\mathbf{B}_h^{T}\mathbf{S}_p \in \mathbb{R}^{2N_v\times n_s}$ is then assembled in a single step, allowing the entire matrix of supremizer snapshots $\mathbf{S}_t$ to be resolved via back-substitution in one pass:
+In practice, rather than computing an explicit inverse, $\mathbf{A}_{vD}$ is converted to CSC format and its sparse LU factorization is computed once. The complete multi-column right-hand side matrix $\mathbf{B}_{hD}^{T}\mathbf{S}_p \in \mathbb{R}^{2N_v\times n_s}$ is then assembled in a single step, allowing the entire matrix of supremizer snapshots $\mathbf{S}_t$ to be resolved via back-substitution in one pass:
 
 \[
-\mathbf{S}_t = \mathbf{X}_u^{-1} \left(\mathbf{B}_h^{T}\mathbf{S}_p\right) \in \mathbb{R}^{2N_v\times n_s},
+\mathbf{S}_t = \mathbf{A}_{vD}^{-1} \left(\mathbf{B}_{hD}^{T}\mathbf{S}_p\right) \in \mathbb{R}^{2N_v\times n_s},
 \qquad
 \mathbf{S}_t = \left[\,\mathbf{t}^{(1)} \,\middle|\, \cdots \,\middle|\, \mathbf{t}^{(n_s)}\,\right] \in \mathbb{R}^{182\, 546 \times 100}
 \]
@@ -1967,18 +2036,17 @@ To ensure that the reduced velocity basis functions belong to the homogeneous sp
 
 Following the weak formulation decomposition introduced above (\ref{eq:stokes_weak}), every total physical velocity field snapshot $\mathbf{u}(\mathbf{x}; \boldsymbol{\mu}^{(k)})$ is represented as:
 \[
-\mathbf{u}(\mathbf{x}; \boldsymbol{\mu}^{(k)}) = \mathbf{u}_h(\mathbf{x}; \boldsymbol{\mu}^{(k)}) + \mathbf{r}_g(\mathbf{x}),
+\mathbf{u}(\mathbf{x}; \boldsymbol{\mu}^{(k)}) = \mathbf{u}_0(\mathbf{x}; \boldsymbol{\mu}^{(k)}) + \mathbf{r}_g(\mathbf{x}),
 \]
 where $\mathbf{r}_g \in \mathbb{R}^{2N_v}$ is the discrete parameter-independent lifting vector defined earlier (\ref{eq:lifting_function}):
 
-Given the raw velocity snapshot matrix $\mathbf{S}_{u}$, the homogenized snapshot matrix $\mathbf{S}_{u_h} \in \mathbb{R}^{2N_v \times n_v}$ is obtained by subtracting the lifting vector column-wise across all $n_s$ snapshots:
+Given the raw velocity snapshot matrix $\mathbf{S}_{u}$, the homogenized snapshot matrix $\mathbf{S}_{u_0} \in \mathbb{R}^{2N_v \times n_s}$ is obtained by subtracting the lifting vector column-wise across all $n_s$ snapshots:
 
 \begin{equation}
-\mathbf{S}_{u_h} = \mathbf{S}_{u} - \mathbf{r}_g \boldsymbol{1}_{n_s}^T \in \mathbb{R}^{2N_v \times n_s},
+\mathbf{S}_{u_0} = \mathbf{S}_{u} - \mathbf{r}_g \boldsymbol{1}_{n_s}^T \in \mathbb{R}^{2N_v \times n_s},
 \label{eq:velocity_homogenization}
 \end{equation}
-
-where $\boldsymbol{1}_{n_s} \in \mathbb{R}^{n_s}$ is a vector of ones. Every column vector $\mathbf{u}_h^{(k)}$ in $\mathbf{S}_{u_h}$ strictly satisfies homogeneous Dirichlet boundary conditions ($\mathbf{u}_h^{(k)} \in X$), ensuring that all POD basis modes extracted from $\mathbf{S}_u$ naturally inherit homogeneous boundary values by construction.
+where $\boldsymbol{1}_{n_s} \in \mathbb{R}^{n_s}$ is a vector of ones. Every column vector $\mathbf{u}_0^{(k)}$ in $\mathbf{S}_{u_0}$ strictly satisfies homogeneous Dirichlet boundary conditions ($\mathbf{u}_0^{(k)} \in X$), ensuring that all POD basis modes extracted from $\mathbf{S}_{u_0}$ naturally inherit homogeneous boundary values by construction.
 
 
 %-------------------------------------------------------------------
@@ -2001,7 +2069,7 @@ and $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_p \ge 0$, for $p = \min(m,n)$. N
 vectors, and the columns $\boldsymbol{\omega}_1,\dots,\boldsymbol{\omega}_n$ of $\tilde{\mathbb{Z}}$ are the
 \textit{parametric} singular vectors.
 
-For better understanding an SVD visualization for a rectangular matrix $\mathbf{D} \in \mathbb{R}^{m \times n}$ with $m \ge n$ can be found below:
+For better understanding a visualization of an SVD for a rectangular matrix $\mathbf{D} \in \mathbb{R}^{m \times n}$ with $m \ge n$ can be found below:
 
 {
 \renewcommand{\arraystretch}{1}
@@ -2036,7 +2104,7 @@ $}}^T}_{\displaystyle  \tilde{\mathbb{Z}}^T \in \mathbb{R}^{n \times n}}
 }
 \vspace{1.5em}
 
-After the decomposition the following operation can be executed -- energy truncation. We start with a target energy fraction $\gamma$, the truncation rank $N$ is selected automatically as the smallest
+After the decomposition has been computed, energy truncation can be executed as the next operation. We start with a target energy fraction $\gamma$, the truncation rank $N$ is selected automatically as the smallest
 number of modes whose cumulative energy reaches or exceeds $\gamma$. This defines $N$ implicitly through the
 cumulative energy function $E(N)$ rather than by manual inspection of the singular value spectrum, i.e. the 
 number of kept modes dynamically adjusts itself depending on how quickly the singular values decay for that 
@@ -2088,13 +2156,15 @@ $}}^T}_{\displaystyle \mathbb{Z}^T \in \mathbb{R}^{N \times n}}
 }
 \vspace{1.5em}
 
-Lastly, it is important to note that truncation to rank $N \ll r$ constitutes the core computational advantage 
-of reduced-order modeling. While retaining all $r$ modes guarantees exact reconstruction of the training data 
-stored in the snapshot matrices $\mathbf{S}_{u_h}$, $\mathbf{S}_{p}$, and $\mathbf{S}_{t}$, it yields no operational 
-acceleration. Without truncation, projecting high-fidelity operators onto the full snapshot space offers no 
-computational gain. By discarding sub-dominant modes, energy truncation directly bounds the dimension of the 
-reduced subspace, effectively compressing the resulting operators. Crucially, the chosen rank $N$ dictates dictates 
-the extent of reduction for any subsequent algebraic system, ours included:
+Lastly, it is important to note why the snapshots are not used directly as a basis. Snapshots computed for 
+similar parameters are almost identical, so the columns of $\mathbf{S}_{u_0}$, $\mathbf{S}_{p}$ and $\mathbf{S}_{t}$ 
+can be nearly linearly dependent. A basis built from them would make the projected matrices 
+ill-conditioned or even singular, and the reduced solution could not be reconstructed reliably. The SVD 
+resolves this: it replaces the snapshots by orthonormal modes ordered by energy, and the redundant 
+directions appear as near-zero singular values. Truncation to rank $N \ll r$ discards exactly these 
+directions, leaving a well-conditioned orthonormal basis that still captures the dominant behaviour of the 
+solution. At the same time, $N$ bounds the dimension of the reduced subspace and therefore dictates the 
+extent of reduction for any subsequent algebraic system, ours included:
 
 \[
 \mathbf{K}^h(\boldsymbol{\mu})\mathbf{u}^h(\boldsymbol{\mu}) = \mathbf{f}^h(\boldsymbol{\mu}) 
@@ -2107,21 +2177,13 @@ the extent of reduction for any subsequent algebraic system, ours included:
 To construct the reduced basis spaces for the saddle-point system, the steps described above are applied individually to 
 velocity, supremizers, and pressure snapshot sets. We begin with the SVD:
 
-% \[
-% \begin{aligned}
-%     &\mathbf{S}_{u_h} &&= \tilde{\mathbb{V}}_{u_h} \, \tilde{\mathbb{\Sigma}}_{u_h} \, \tilde{\mathbb{Z}}^T_{u_h} \\
-%     &\mathbf{S}_t     &&= \tilde{\mathbb{V}}_t     \, \tilde{\mathbb{\Sigma}}_t     \, \tilde{\mathbb{Z}}^T_t \\
-%     &\mathbf{S}_p     &&= \tilde{\mathbb{V}}_p     \, \tilde{\mathbb{\Sigma}}_p     \, \tilde{\mathbb{Z}}^T_p
-% \end{aligned}
-% \]
-
 \[
-\mathbf{S}_{u_h} = \tilde{\mathbb{V}}_{u_h} \, \tilde{\mathbb{\Sigma}}_{u_h} \, \tilde{\mathbb{Z}}^T_{u_h} \qquad
+\mathbf{S}_{u_0} = \tilde{\mathbb{V}}_{u_0} \, \tilde{\mathbb{\Sigma}}_{u_0} \, \tilde{\mathbb{Z}}^T_{u_0} \qquad
 \mathbf{S}_t     = \tilde{\mathbb{V}}_t     \, \tilde{\mathbb{\Sigma}}_t     \, \tilde{\mathbb{Z}}^T_t \qquad
 \mathbf{S}_p     = \tilde{\mathbb{V}}_p     \, \tilde{\mathbb{\Sigma}}_p     \, \tilde{\mathbb{Z}}^T_p
 \]
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \captionsetup{font=small}
   \begin{subfigure}[b]{0.325\textwidth}
@@ -2151,27 +2213,27 @@ This step transitions the matrices from their full, high-fidelity dimension to t
 
 \[
 \begin{aligned}
-    &\tilde{\mathbb{V}}_{u_h} \in \mathbb{R}^{2N_v \times 2N_v} \quad &&\longrightarrow \quad &&\mathbb{V}_{u_h} \in \mathbb{R}^{2N_v \times 5} \\
+    &\tilde{\mathbb{V}}_{u_0} \in \mathbb{R}^{2N_v \times 2N_v} \quad &&\longrightarrow \quad &&\mathbb{V}_{u_0} \in \mathbb{R}^{2N_v \times 5} \\
     &\tilde{\mathbb{V}}_{t}   \in \mathbb{R}^{2N_v \times 2N_v} \quad &&\longrightarrow \quad &&\mathbb{V}_{t}   \in \mathbb{R}^{2N_v \times 6} \\
     &\tilde{\mathbb{V}}_{p}   \in \mathbb{R}^{N_p \times N_p}   \quad &&\longrightarrow \quad &&\mathbb{V}_{p}   \in \mathbb{R}^{N_p \times 5}
 \end{aligned}
 \]
 
 As discussed earlier, for parameterized Stokes flows, using a standard POD velocity basis often leads to an \textit{unstable reduced saddle-point problem}. 
-So, to guarantee stability, the homogeneous velocity basis $\mathbb{V}_{u_h}$ is enriched with the supremizer basis $\mathbb{V}_t$. 
+So, to guarantee stability, the homogeneous velocity basis $\mathbb{V}_{u_0}$ is enriched with the supremizer basis $\mathbb{V}_t$. 
 Because the velocity field is two-dimensional, these spaces are partitioned into their respective spatial 
 $x$- and $y$-components and concatenated block-wise to form the stabilized reduced velocity space $\mathbb{V}_u$:
 
 \[
 \mathbb{V}_{u} =
 \begin{bmatrix}
-    \mathbb{V}_{u_h} &
+    \mathbb{V}_{u_0} &
     \mathbb{V}_t
 \end{bmatrix}
 =
 \begin{bmatrix}
-    \mathbb{V}_{u_h}^x & \mathbb{V}_{t}^x \\[5pt]
-    \mathbb{V}_{u_h}^y & \mathbb{V}_{t}^y
+    \mathbb{V}_{u_0}^x & \mathbb{V}_{t}^x \\[5pt]
+    \mathbb{V}_{u_0}^y & \mathbb{V}_{t}^y
 \end{bmatrix} \in \mathbb{R}^{2N_v \times 11}
 \]
 
@@ -2184,22 +2246,22 @@ the operators:
 
 \begin{figure}[H]
     \captionsetup{font=small}
-    \includegraphics[width=1\linewidth]{reduced-order_model/Basis_Modes.png}
-    \caption{POD spatial basis functions for the homogeneous velocity $\mathbb{V}_{u_h}$, supremizer 
+    \includegraphics[width=0.93\linewidth]{reduced-order_model/Basis_Modes.png}
+    \caption{POD spatial basis functions for the homogeneous velocity $\mathbb{V}_{u_0}$, supremizer 
     $\mathbb{V}_t$, and pressure $\mathbb{V}_p$ families.}
     \label{fig:basis_modes}
 \end{figure}
 
 Figure~\ref{fig:basis_modes} shows the basis functions of the three families
-$\mathbb{V}_{u_h}$, $\mathbb{V}_t$ and $\mathbb{V}_p$, one per column; within each
+$\mathbb{V}_{u_0}$, $\mathbb{V}_t$ and $\mathbb{V}_p$, one per column; within each
 column all modes share the same color scale. In the homogeneous velocity family
-and in the supremizer family,first mode is by far the most important: it reproduces the
+and in the supremizer family, first mode is by far the most important: it reproduces the
 dominant serpentine-like flow common to all snapshots, since the inlet profile
 is fixed and only the viscosity varies. The remaining modes are
 corrections to it. They appear as recirculation zones, and they describe how the
 fluid redistributes between the main channel and the cavities when the viscosity
 changes. The sign of a mode has no meaning, since it is absorbed by the
-coefficients $\mathbf{a}_{u_h}$, $\mathbf{a}_t$ and $\mathbf{a}_p$ computed in the
+coefficients $\mathbf{a}_{u_0}$, $\mathbf{a}_t$ and $\mathbf{a}_p$ computed in the
 online phase that we will discuss in the later sections. Weighting the modes with these 
 coefficients and adding them up yields the velocity and pressure approximations. The 
 supremizers $\mathbb{V}_t$ do not describe the physical flow. Instead, they correct the reduced
@@ -2207,11 +2269,11 @@ divergence operator $\mathbf{B}^N$ so that the pressure is resolved stably. The 
 are not divergence-free, because they are computed from
 
 \[
-\mathbf{t}^{(k)}=\mathbf{X}_u^{-1}\mathbf{B}_h^T\mathbf{p}^{(k)},
+\mathbf{t}^{(k)}=\mathbf{A}_{vD}^{-1}\mathbf{B}_{hD}^T\mathbf{p}^{(k)},
 \]
 
 \vspace{1em}
-a formula that does not produce this property. The pressure modes need no correction and 
+\noindent a formula that does not produce this property. The pressure modes need no correction and 
 are smooth fields, with the first varying slowly along the flow direction and the
 higher ones adding local corrections.
 
@@ -2247,38 +2309,26 @@ $\mathbb V_u$ produces a $2\times2$ block structure:
     = \mathbb{V}_u^T \left(\mathbf{A}_v^h\right)_k \mathbb{V}_u 
     &= 
     \begin{bmatrix}
-        \mathbb{V}_{u_h}^T \\[5pt]
+        \mathbb{V}_{u_0}^T \\[5pt]
         \mathbb{V}_t^T
     \end{bmatrix}
     \left(\mathbf{A}_v^h\right)_k
     \begin{bmatrix}
-        \mathbb{V}_{u_h} & \mathbb{V}_t
+        \mathbb{V}_{u_0} & \mathbb{V}_t
     \end{bmatrix}
     = 
     \begin{bmatrix}
-        \mathbb{V}_{u_h}^T \left(\mathbf{A}_v^h\right)_k \mathbb{V}_{u_h} & 
-        \mathbb{V}_{u_h}^T \left(\mathbf{A}_v^h\right)_k \mathbb{V}_t \\[5pt]
-        \mathbb{V}_t^T     \left(\mathbf{A}_v^h\right)_k \mathbb{V}_{u_h} & 
+        \mathbb{V}_{u_0}^T \left(\mathbf{A}_v^h\right)_k \mathbb{V}_{u_0} & 
+        \mathbb{V}_{u_0}^T \left(\mathbf{A}_v^h\right)_k \mathbb{V}_t \\[5pt]
+        \mathbb{V}_t^T     \left(\mathbf{A}_v^h\right)_k \mathbb{V}_{u_0} & 
         \mathbb{V}_t^T     \left(\mathbf{A}_v^h\right)_k \mathbb{V}_t
     \end{bmatrix} 
-    = 
-    \left|\begin{array}{l}
-        \mathbb{V}_{u_h} = 
-            \begin{bmatrix}
-                \mathbb{V}_{u_h}^x \\[5pt]
-                \mathbb{V}_{u_h}^y
-            \end{bmatrix} \\[15pt]
-        \mathbb{V}_t = 
-            \begin{bmatrix}
-                \mathbb{V}_t^x \\[5pt]
-                \mathbb{V}_t^y
-            \end{bmatrix}
-    \end{array}\right| = \\[7pt]
+    = \\[7pt]
     &=
     \begin{bmatrix}
-    (\mathbb{V}_{u_h}^x)^T \mathbf{A}_{k} \mathbb{V}_{u_h}^x + (\mathbb{V}_{u_h}^y)^T \mathbf{A}_{k} \mathbb{V}_{u_h}^y & 
-    (\mathbb{V}_{u_h}^x)^T \mathbf{A}_{k} \mathbb{V}_t^x + (\mathbb{V}_{u_h}^y)^T \mathbf{A}_{k} \mathbb{V}_t^y \\[10pt]
-    (\mathbb{V}_t^x)^T \mathbf{A}_{k} \mathbb{V}_{u_h}^x + (\mathbb{V}_t^y)^T \mathbf{A}_{k} \mathbb{V}_{u_h}^y & 
+    (\mathbb{V}_{u_0}^x)^T \mathbf{A}_{k} \mathbb{V}_{u_0}^x + (\mathbb{V}_{u_0}^y)^T \mathbf{A}_{k} \mathbb{V}_{u_0}^y & 
+    (\mathbb{V}_{u_0}^x)^T \mathbf{A}_{k} \mathbb{V}_t^x + (\mathbb{V}_{u_0}^y)^T \mathbf{A}_{k} \mathbb{V}_t^y \\[10pt]
+    (\mathbb{V}_t^x)^T \mathbf{A}_{k} \mathbb{V}_{u_0}^x + (\mathbb{V}_t^y)^T \mathbf{A}_{k} \mathbb{V}_{u_0}^y & 
     (\mathbb{V}_t^x)^T \mathbf{A}_{k} \mathbb{V}_t^x + (\mathbb{V}_t^y)^T \mathbf{A}_{k} \mathbb{V}_t^y
     \end{bmatrix} \in \mathbb{R}^{11 \times 11}
 \end{align*}
@@ -2287,13 +2337,13 @@ $\mathbb V_u$ produces a $2\times2$ block structure:
 This projection partitioned by basis family reveals the explicit coupling mechanism within the reduced system:
 \begin{itemize}
     \item \textbf{Top-Left Block $(1,1)$:}
-    Projects the $k$-th high-fidelity viscous operator block purely onto the subspace of physical velocity modes $\mathbb{V}_{u_h}$, mapping how the primary reduced velocity modes couple to themselves.
+    Projects the $k$-th high-fidelity viscous operator block purely onto the subspace of physical velocity modes $\mathbb{V}_{u_0}$, mapping how the primary reduced velocity modes couple to themselves.
 
     \item \textbf{Bottom-Right Block $(2,2)$:}
     Projects the high-fidelity viscous block onto the supremizer subspace $\mathbb{V}_t$, mapping the self-interaction of the reduced stabilization modes.
 
     \item \textbf{Off-Diagonal Blocks $(1,2)$ and $(2,1)$:}
-    Represent cross-projections of the high-fidelity viscous block between the physical velocity modes $\mathbb{V}_{u_h}$ and the supremizer modes $\mathbb{V}_t$. These blocks algebraically map the inter-mode coupling between physical flow structures and stabilizing supremizer fields in the reduced space under spatial weighting $\psi_k$.
+    Represent cross-projections of the high-fidelity viscous block between the physical velocity modes $\mathbb{V}_{u_0}$ and the supremizer modes $\mathbb{V}_t$. These blocks algebraically map the inter-mode coupling between physical flow structures and stabilizing supremizer fields in the reduced space under spatial weighting $\psi_k$.
 \end{itemize}
 
 Since $\mathbf B_x,\mathbf B_y$ carry no viscosity dependence, $\mathbf B^N$ is projected once and requires no
@@ -2308,13 +2358,13 @@ per-parameter decomposition, unlike the five separate $(\mathbf{A}_v^N)_k$:
         \mathbf{B}_x & \mathbf{B}_y
     \end{bmatrix}
     \begin{bmatrix}
-        \mathbb{V}_{u_h}^x & \mathbb{V}_{t}^x \\[5pt]
-        \mathbb{V}_{u_h}^y & \mathbb{V}_{t}^y
+        \mathbb{V}_{u_0}^x & \mathbb{V}_{t}^x \\[5pt]
+        \mathbb{V}_{u_0}^y & \mathbb{V}_{t}^y
     \end{bmatrix} 
     = 
     \begin{bmatrix} 
-    \mathbb{V}_p^T \mathbf{B}_x \mathbb{V}_{u_h}^x + 
-    \mathbb{V}_p^T \mathbf{B}_y \mathbb{V}_{u_h}^y & 
+    \mathbb{V}_p^T \mathbf{B}_x \mathbb{V}_{u_0}^x + 
+    \mathbb{V}_p^T \mathbf{B}_y \mathbb{V}_{u_0}^y & 
     \mathbb{V}_p^T \mathbf{B}_x \mathbb{V}_t^x + 
     \mathbb{V}_p^T \mathbf{B}_y \mathbb{V}_t^y 
     \end{bmatrix} \in \mathbb{R}^{5 \times 11}
@@ -2325,7 +2375,7 @@ mode families:
 
 \begin{itemize}
     \item \textbf{Left Block:} 
-    Couples the pressure modes $\mathbb{V}_p$ directly with the physical velocity modes $\mathbb{V}_{u_h}$, 
+    Couples the pressure modes $\mathbb{V}_p$ directly with the physical velocity modes $\mathbb{V}_{u_0}$, 
     enforcing the discrete incompressibility constraint on the primary flow field.
     
     \item \textbf{Right Block:} 
@@ -2340,7 +2390,7 @@ mode families:
     = \mathbb{V}_u^T \left(\mathbf{A}_v^h\right)_k \mathbf{r}_g^h
     &= 
     \begin{bmatrix}
-        \left(\mathbb{V}_{u_h}^x\right)^T & \left(\mathbb{V}_{u_h}^y\right)^T \\[5pt]
+        \left(\mathbb{V}_{u_0}^x\right)^T & \left(\mathbb{V}_{u_0}^y\right)^T \\[5pt]
         \left(\mathbb{V}_{t}^x\right)^T   & \left(\mathbb{V}_{t}^y\right)^T
     \end{bmatrix}
     \begin{bmatrix}
@@ -2353,8 +2403,8 @@ mode families:
     \end{bmatrix}
     = 
     \begin{bmatrix}
-        \left(\mathbb{V}_{u_h}^x\right)^T   \mathbf{A}_{k}
-        & \left(\mathbb{V}_{u_h}^y\right)^T \mathbf{A}_{k} \\[5pt]
+        \left(\mathbb{V}_{u_0}^x\right)^T   \mathbf{A}_{k}
+        & \left(\mathbb{V}_{u_0}^y\right)^T \mathbf{A}_{k} \\[5pt]
         \left(\mathbb{V}_{t}^x\right)^T     \mathbf{A}_{k}
         & \left(\mathbb{V}_{t}^y\right)^T   \mathbf{A}_{k}
     \end{bmatrix}
@@ -2364,8 +2414,8 @@ mode families:
     \end{bmatrix}
     = \\[10pt]
     &= \begin{bmatrix}
-        \left(\mathbb{V}_{u_h}^x\right)^T \mathbf{A}_{k} \mathbf{r}_g^x + 
-        \left(\mathbb{V}_{u_h}^y\right)^T \mathbf{A}_{k} \mathbf{r}_g^y \\[5pt]
+        \left(\mathbb{V}_{u_0}^x\right)^T \mathbf{A}_{k} \mathbf{r}_g^x + 
+        \left(\mathbb{V}_{u_0}^y\right)^T \mathbf{A}_{k} \mathbf{r}_g^y \\[5pt]
         \left(\mathbb{V}_{t}^x\right)^T   \mathbf{A}_{k}\mathbf{r}_g^x +
         \left(\mathbb{V}_{t}^y\right)^T   \mathbf{A}_{k} \mathbf{r}_g^y
     \end{bmatrix} \in \mathbb{R}^{11} \\[10pt]
@@ -2437,25 +2487,25 @@ All the necessary computations are presented below in an orderly fashion:
         \displaystyle \sum_{k=1}^{5} 
         \mu_k        
         \Big[
-        (\mathbb{V}_{u_h}^x)^T \mathbf{A}_{k} \mathbb{V}_{u_h}^x 
-        + (\mathbb{V}_{u_h}^y)^T \mathbf{A}_{k} \mathbb{V}_{u_h}^y
+        (\mathbb{V}_{u_0}^x)^T \mathbf{A}_{k} \mathbb{V}_{u_0}^x 
+        + (\mathbb{V}_{u_0}^y)^T \mathbf{A}_{k} \mathbb{V}_{u_0}^y
         \Big]
         & 
         \displaystyle \sum_{k=1}^{5} 
         \mu_k        
         \Big[
-        (\mathbb{V}_{u_h}^x)^T \mathbf{A}_{k} \mathbb{V}_t^x 
-        + (\mathbb{V}_{u_h}^y)^T \mathbf{A}_{k} \mathbb{V}_t^y
+        (\mathbb{V}_{u_0}^x)^T \mathbf{A}_{k} \mathbb{V}_t^x 
+        + (\mathbb{V}_{u_0}^y)^T \mathbf{A}_{k} \mathbb{V}_t^y
         \Big]
         & 
-        \left(\mathbb{V}_p^T \mathbf{B}_x \mathbb{V}_{u_h}^x + 
-        \mathbb{V}_p^T \mathbf{B}_y \mathbb{V}_{u_h}^y\right)^T 
+        \left(\mathbb{V}_p^T \mathbf{B}_x \mathbb{V}_{u_0}^x + 
+        \mathbb{V}_p^T \mathbf{B}_y \mathbb{V}_{u_0}^y\right)^T 
         \\
         \displaystyle \sum_{k=1}^{5} 
         \mu_k        
         \Big[
-        (\mathbb{V}_t^x)^T \mathbf{A}_{k} \mathbb{V}_{u_h}^x 
-        + (\mathbb{V}_t^y)^T \mathbf{A}_{k} \mathbb{V}_{u_h}^y
+        (\mathbb{V}_t^x)^T \mathbf{A}_{k} \mathbb{V}_{u_0}^x 
+        + (\mathbb{V}_t^y)^T \mathbf{A}_{k} \mathbb{V}_{u_0}^y
         \Big]
         & 
         \displaystyle \sum_{k=1}^{5} 
@@ -2468,8 +2518,8 @@ All the necessary computations are presented below in an orderly fashion:
         \left(\mathbb{V}_p^T \mathbf{B}_x \mathbb{V}_t^x + 
         \mathbb{V}_p^T \mathbf{B}_y \mathbb{V}_t^y \right)^T 
         \\
-        \mathbb{V}_p^T \mathbf{B}_x \mathbb{V}_{u_h}^x + 
-        \mathbb{V}_p^T \mathbf{B}_y \mathbb{V}_{u_h}^y 
+        \mathbb{V}_p^T \mathbf{B}_x \mathbb{V}_{u_0}^x + 
+        \mathbb{V}_p^T \mathbf{B}_y \mathbb{V}_{u_0}^y 
         & 
         \mathbb{V}_p^T \mathbf{B}_x \mathbb{V}_t^x + 
         \mathbb{V}_p^T \mathbf{B}_y \mathbb{V}_t^y 
@@ -2486,12 +2536,12 @@ All the necessary computations are presented below in an orderly fashion:
 \begin{array}{cc}
     \mathbf{x}^N(\boldsymbol{\mu}) = 
     \begin{bmatrix}
-        \mathbf{u}^N_h(\boldsymbol{\mu}) \\[15pt]
+        \mathbf{u}^N_0(\boldsymbol{\mu}) \\[15pt]
         \mathbf{p}^N(\boldsymbol{\mu})
     \end{bmatrix}
     =
     \begin{bmatrix}
-        \mathbf{a}_{u_h}(\boldsymbol{\mu}) \\[5pt]
+        \mathbf{a}_{u_0}(\boldsymbol{\mu}) \\[5pt]
         \mathbf{a}_t(\boldsymbol{\mu}) \\[5pt]
         \mathbf{a}_p(\boldsymbol{\mu})
     \end{bmatrix}
@@ -2507,8 +2557,8 @@ All the necessary computations are presented below in an orderly fashion:
     \end{bmatrix}
     =
     \begin{bmatrix}
-        \displaystyle \sum_{k=1}^{5} \mu_k \Big[\left(\mathbb{V}_{u_h}^x\right)^T \mathbf{A}_{k} \mathbf{r}_g^x + 
-        \left(\mathbb{V}_{u_h}^y\right)^T \mathbf{A}_{k} \mathbf{r}_g^y\Big] \\[5pt]
+        \displaystyle \sum_{k=1}^{5} \mu_k \Big[\left(\mathbb{V}_{u_0}^x\right)^T \mathbf{A}_{k} \mathbf{r}_g^x + 
+        \left(\mathbb{V}_{u_0}^y\right)^T \mathbf{A}_{k} \mathbf{r}_g^y\Big] \\[5pt]
         \displaystyle \sum_{k=1}^{5} \mu_k \Big[\left(\mathbb{V}_{t}^x\right)^T   \mathbf{A}_{k}\mathbf{r}_g^x +
         \left(\mathbb{V}_{t}^y\right)^T   \mathbf{A}_{k} \mathbf{r}_g^y\Big] \\[5pt]
         -\left( \mathbb{V}^T_p \mathbf{B}_x \mathbf{r}_g^x + \mathbb{V}^T_p \mathbf{B}_y \mathbf{r}_g^y \right)
@@ -2520,14 +2570,14 @@ All the necessary computations are presented below in an orderly fashion:
 
 At the macro-level, the reduced matrix $\mathbf{K}^N$ retains the standard $2 \times 2$ saddle-point block layout. 
 However, when accounting for the velocity space enrichment $\mathbb{V}_u = \begin{bmatrix}
-    \mathbb{V}_{u_h} & \mathbb{V}_t
+    \mathbb{V}_{u_0} & \mathbb{V}_t
 \end{bmatrix}$, the 
 system expands into an explicit $3 \times 3$ block structure. This layout weaves the supremizer snapshot space 
 $\mathbb{V}_t$ directly into both the Laplacian $\hat{\mathbf{A}}_v^N(\boldsymbol{\mu})$ and the divergence 
 operator $\mathbf{B}^N$, maintaining discrete inf-sup stability across the reduced system. This can be visible from 
 the Figure~\ref{fig:K_N_with_mus}, which depicts the five dense $\mathbf{K}^N(\boldsymbol{\mu})$ matrices for varying 
 $\boldsymbol{\mu}$ parameters. Additionally, because the $\boldsymbol{\mu}$ entries range from $10$ to $200$ the 
-Laplacian appears brighter then the other components. Note that this is also to do with the figure using symmetric 
+Laplacian appears brighter than the other components. Note that this is also to do with the figure using symmetric 
 logarithmic scaling for the color attribute.
 
 \begin{figure}[H]
@@ -2567,7 +2617,7 @@ Lastly, the ROM system is denoted as follows:
 \end{aligned}
 \]
 
-The dimentions can also be written out more generally using the number of kept modes $m_u$, $m_s$ and $m_p$ in 
+The dimensions can also be written out more generally using the number of kept modes $m_u$, $m_s$ and $m_p$ in 
 velocity, supremizer and pressure snapshot matrices:
 
 \[
@@ -2581,8 +2631,8 @@ velocity, supremizer and pressure snapshot matrices:
 It is worth highlighting that the reduced solution vector 
 $\mathbf{x}^N = 
 \begin{bmatrix}
-    \mathbf{a}_{u_h} & \mathbf{a}_t & \mathbf{a}_p
-\end{bmatrix}^T$ contains modal expansion coefficients rather than direct high-dimensional finite flement nodal degrees 
+    \mathbf{a}_{u_0} & \mathbf{a}_t & \mathbf{a}_p
+\end{bmatrix}^T$ contains modal expansion coefficients rather than direct high-dimensional finite element nodal degrees 
 of freedom, which directly represent physical grid values of velocity and pressure -- $\mathbf{x}^h = 
 \begin{bmatrix}
     \mathbf{u}^h_x & \mathbf{u}^h_y & \mathbf{p}^h
@@ -2600,20 +2650,20 @@ high-dimensional finite element space via the basis matrices, the velocity and p
 \begin{aligned}
     \mathbf{u}^N &= 
     \begin{bmatrix}
-        \mathbb{V}_{u_h} & \mathbb{V}_t
+        \mathbb{V}_{u_0} & \mathbb{V}_t
     \end{bmatrix} 
     \begin{bmatrix}
-        \mathbf{a}_{u_h}(\boldsymbol{\mu}) \\[5pt]
+        \mathbf{a}_{u_0}(\boldsymbol{\mu}) \\[5pt]
         \mathbf{a}_t(\boldsymbol{\mu})
     \end{bmatrix} + \mathbf{r}_g = 
-    \mathbb{V}_{u_h} \mathbf{a}_{u_h}(\boldsymbol{\mu}) 
+    \mathbb{V}_{u_0} \mathbf{a}_{u_0}(\boldsymbol{\mu}) 
     + \mathbb{V}_t \mathbf{a}_t(\boldsymbol{\mu}) 
     + \mathbf{r}_g \\[10pt]
     \mathbf{p}^N &= \mathbb{V}_p \mathbf{a}_p(\boldsymbol{\mu})
 \end{aligned}
 \]
 
-where the lifting vector $\mathbf{r}_g$ accounts for the inhomogeneous Dirichlet boundary conditions.
+\noindent where the lifting vector $\mathbf{r}_g$ accounts for the inhomogeneous Dirichlet boundary conditions.
 
 \section{Numerical Results}
 In this section, we examine what the constructed reduced-order model can do in practice. We will evaluate 
@@ -2653,7 +2703,7 @@ following formulas:
                {\left\| \mathbf{p}^h \right\|_2},
 \]
 
-where $\| \cdot \|_2$ denotes the standard Euclidean vector norm evaluated over the discrete nodal degrees 
+\noindent where $\| \cdot \|_2$ denotes the standard Euclidean vector norm evaluated over the discrete nodal degrees 
 of freedom and $|\mathbf{u}|$ is the vector of pointwise velocity magnitudes.
 
 While the relative metrics $e_u$ and $e_p$ provide a single global measure of nodal discrepancy, the spatial distribution of these deviations is visualized directly in the field plots. To evaluate the local solution quality, each comparison figure presents three columns: from left to right, the full-order reference solution (FOM), the reduced-order reconstruction (ROM), and the pointwise absolute error map. The top row illustrates the velocity magnitude overlaid with flow streamlines, while the bottom row depicts the corresponding pressure field.
@@ -2663,7 +2713,7 @@ While the relative metrics $e_u$ and $e_p$ provide a single global measure of no
     \captionsetup{font=small}
     \includegraphics[width=1\linewidth]{reduced-order_model/held_out_mu_ROM_FEM_comparison.png}
     \caption{Comparison: $\boldsymbol{\mu}=\begin{bmatrix}
-        23.53 & 119.51 & 148.65 & 144.86 & 104.89 
+        23.53, & 119.51, & 148.65, & 144.86, & 104.89 
     \end{bmatrix}^T$, $e_u = 0.37\%$, $e_p = 0.04\%$}
     \label{fig:comparison_ROM_FEM_1}
 \end{figure}
@@ -2671,7 +2721,7 @@ While the relative metrics $e_u$ and $e_p$ provide a single global measure of no
 We first consider the snapshot that was left out when constructing the basis,
 shown in Figure~\ref{fig:comparison_ROM_FEM_1}. Its parameter vector belongs to the original LHS set,
 but the ROM has never seen the corresponding solution. For the parameters
-$\boldsymbol{\mu} = [23.53 \ 119.51 \ 148.65 \ 144.86 \ 104.89]^T$, the relative errors
+$\boldsymbol{\mu} = [23.53, \ 119.51, \ 148.65, \ 144.86, \ 104.89]^T$, the relative errors
 amount to $e_u = 0.37\%$ for the velocity magnitude and $e_p = 0.04\%$ for the pressure. The velocity error is
 concentrated near the inlet downward turn on the left side of the domain, with weaker patches along the channel
 around the baffles, and it practically vanishes in the slow dead-end cavities. Its pointwise
@@ -2684,7 +2734,7 @@ i.e.\ roughly $0.15\%$.
     \captionsetup{font=small}
     \includegraphics[width=1\linewidth]{reduced-order_model/ROM_FEM_comparison_unseen.png}
     \caption{Comparison: $\boldsymbol{\mu}=\begin{bmatrix}
-        99 & 19 & 199 & 30 & 133
+        99, & 19, & 199, & 30, & 133
     \end{bmatrix}^T$, $e_u = 0.97\%$, $e_p = 0.13\%$}
     \label{fig:comparison_ROM_FEM}
 \end{figure}
@@ -2692,7 +2742,7 @@ i.e.\ roughly $0.15\%$.
 As a second test, Figure~\ref{fig:comparison_ROM_FEM} shows a parameter vector that was chosen manually
 and is not part of the sampled set, i.e.\ a case that lies outside the training distribution, while still
 being located inside the parameter domain $\mathcal{P} = [10, 200]^5$. For
-$\boldsymbol{\mu} = [99 \ 19 \ 199 \ 30 \ 133]^T$, the relative errors are $e_u = 0.97\%$ and
+$\boldsymbol{\mu} = [99, \ 19, \ 199, \ 30, \ 133]^T$, the relative errors are $e_u = 0.97\%$ and
 $e_p = 0.13\%$. Here, the velocity error is larger than in the first case, with a pointwise maximum of
 about $9\times10^{-3}$, which is roughly $2.8\%$ of the peak velocity. It is spread along the central
 serpentine channel around the baffles, and it is strongest in the lower part of the channel. The
@@ -2735,17 +2785,22 @@ $\Omega_i$ then reduce to sums over whole elements, and no partial-element corre
 
 \subsubsection*{Average Pressure}
 
-This is the general formula for evaluating the average value of a field on a subregion, we will use this a lot
-later:
-
+This is the general formula for evaluating the average value of a field $z$ on a subregion $\Omega$, which we 
+will use a lot later. Since the linear basis functions sum to one at every point, $\sum_{k=1}^{N_{z^l}} \psi_k = 1$, 
+the integral of a single basis function can be written using the mass matrix $\mathbf{M}_{z^l}$ restricted to $\Omega$:
+\[
+\int_{\Omega} \psi_j \, d\Omega 
+= \int_{\Omega} \psi_j \sum_{k=1}^{N_{z^l}} \psi_k \, d\Omega 
+= \sum_{k=1}^{N_{z^l}} (\mathbf{M}_{z^l})_{jk} 
+= (\mathbf{M}_{z^l} \mathbf{1})_j .
+\]
+Using this, we derive the following:
 \[
 \begin{aligned}
     \bar{z}_{\Omega} 
     = \frac{\int_{\Omega} z(\mathbf{x}) \, d\Omega}{\int_{\Omega} d\Omega} 
     &= \frac{1}{|\Omega|} \int_{\Omega} \sum_{j=1}^{N_{z^l}} z^l_j  \psi_j(\mathbf{x}) \, d\Omega
-    = \frac{1}{|\Omega|} \sum_{j=1}^{N_{z^l}} z^l_j \int_{\Omega} \psi_j(\mathbf{x}) \, d\Omega =
-    \left| \int_{\Omega} \psi_j \, d\Omega = \sum_{k=1}^{N_{z^l}} (\mathbf{M}_{z^l})_{jk} 
-    = (\mathbf{M}_{z^l} \mathbf{1})_j \right| =\\[10pt]
+    = \frac{1}{|\Omega|} \sum_{j=1}^{N_{z^l}} z^l_j \int_{\Omega} \psi_j(\mathbf{x}) \, d\Omega = \\[10pt]
     &= \frac{1}{|\Omega|} \sum_{j=1}^{N_{z^l}} z^l_j (\mathbf{M}_{z^l} \mathbf{1})_j 
     = \left(\mathbf{z}^l\right)^T \frac{\mathbf{M}_{z^l} \mathbf{1}}{|\Omega|}
 \end{aligned}
@@ -2798,11 +2853,11 @@ and $(\bar{u}^N_y)_{\Omega_i}$:
 \[
 \begin{aligned}
     \bar{\mathbf{u}}_{\Omega_i}^N 
-    &= \left(\mathbf{r}_g^l + \mathbb{V}_{u^l} \mathbf{u}^N_h\right)^T \frac{\mathbf{M}_{u^l} \mathbf{I}}{|\Omega_i|} 
+    &= \left(\mathbf{r}_g^l + \mathbb{V}_{u^l} \mathbf{u}^N_0\right)^T \frac{\mathbf{M}_{u^l} \mathbf{I}}{|\Omega_i|} 
      = \frac{(\mathbf{r}_g^l)^T \mathbf{M}_{u^l} \mathbf{I}}{|\Omega_i|} 
-     + \left(\mathbf{u}^N_h\right)^T \frac{\left(\mathbb{V}_{u^l}^T \mathbf{M}_{u^l}\right) \mathbf{I}}{|\Omega_i|} = \\[10pt]
+     + \left(\mathbf{u}^N_0\right)^T \frac{\left(\mathbb{V}_{u^l}^T \mathbf{M}_{u^l}\right) \mathbf{I}}{|\Omega_i|} = \\[10pt]
     &= \underbrace{\frac{(\mathbf{r}_g^l)^T \mathbf{M}_{u^l} \mathbf{I}}{(x^i_2 - x^i_1)(y^i_2 - y^i_1)}}_{\text{precomputed vector}} 
-     + \left(\mathbf{u}^N_h\right)^T \underbrace{\frac{\mathbf{M}_{u^l}^N \mathbf{I}}{(x^i_2 - x^i_1)(y^i_2 - y^i_1)}}_{\text{precomputed matrix}} \qquad i \in \left\{1, 4\right\}
+     + \left(\mathbf{u}^N_0\right)^T \underbrace{\frac{\mathbf{M}_{u^l}^N \mathbf{I}}{(x^i_2 - x^i_1)(y^i_2 - y^i_1)}}_{\text{precomputed matrix}} \qquad i \in \left\{1, 4\right\}
 \end{aligned}
 \]
 
@@ -2852,10 +2907,10 @@ cheap and fast sensor evaluations:
     \mathbf{s}_p^N 
     &= \mathbf{E}_p^h \mathbb{V}_p  \mathbf{p}^N = \mathbf{E}_p^N  \mathbf{p}^N \\
     \mathbf{s}_\mathbf{u}^N 
-    &= \mathbf{E}_{u}^h (\mathbf{r}_g + \mathbb{V}_u \mathbf{u}^N_h) 
-    = \mathbf{E}_{u}^h \mathbf{r}_g + \mathbf{E}_{u}^h \mathbb{V}_u \mathbf{u}^N_h 
+    &= \mathbf{E}_{u}^h (\mathbf{r}_g + \mathbb{V}_u \mathbf{u}^N_0) 
+    = \mathbf{E}_{u}^h \mathbf{r}_g + \mathbf{E}_{u}^h \mathbb{V}_u \mathbf{u}^N_0 
     = \underbrace{\mathbf{E}_{u}^h \mathbf{r}_g}_{\text{precomputed vector}} 
-    + \underbrace{\mathbf{E}_{u}^N}_{\text{precomputed matrix}} \mathbf{u}^N_h \\
+    + \underbrace{\mathbf{E}_{u}^N}_{\text{precomputed matrix}} \mathbf{u}^N_0 \\
     &= \begin{bmatrix}
         s^1_{u_x} & s^2_{u_x} & \dots & s^{25}_{u_x} & s^1_{u_y} & s^2_{u_y} & \dots & s^{25}_{u_y}
     \end{bmatrix}^T
@@ -2931,8 +2986,8 @@ and pressure scalar values $s_p^k$ into the sensor matrix $\mathbf{S}$:
     \draw[thick] (0,0) rectangle (5,7);
     \draw[thin]  (2,0) -- (2,7);
     \draw[thin]  (0,3.5) -- (5,3.5);
-    \node at (1,5.25) {$\mathbb{V}_{u_h}^x$};  \node at (3.5,5.25) {$\mathbb{V}_{t}^x$};
-    \node at (1,1.75) {$\mathbb{V}_{u_h}^y$};  \node at (3.5,1.75) {$\mathbb{V}_{t}^y$};
+    \node at (1,5.25) {$\mathbb{V}_{u_0}^x$};  \node at (3.5,5.25) {$\mathbb{V}_{t}^x$};
+    \node at (1,1.75) {$\mathbb{V}_{u_0}^y$};  \node at (3.5,1.75) {$\mathbb{V}_{t}^y$};
     \node[lab] at (1,-0.7) {$5$};   \node[lab] at (3.5,-0.7) {$6$};
     \node[lab] at (5.9,5.25) {$N_v$}; \node[lab] at (5.9,1.75) {$N_v$};
     \end{scope}
@@ -2946,8 +3001,8 @@ and pressure scalar values $s_p^k$ into the sensor matrix $\mathbf{S}$:
     \draw[thick] (0,0) rectangle (5,4);   
     \draw[thin]  (2,0) -- (2,4);          
     \draw[thin]  (0,2) -- (5,2);
-    \node at (1,3) {$^x\mathbf{E}_{u_h}^N$};  \node at (3.5,3) {$^x\mathbf{E}_{t}^N$};
-    \node at (1,1) {$^y\mathbf{E}_{u_h}^N$};  \node at (3.5,1) {$^y\mathbf{E}_{t}^N$};
+    \node at (1,3) {$^x\mathbf{E}_{u_0}^N$};  \node at (3.5,3) {$^x\mathbf{E}_{t}^N$};
+    \node at (1,1) {$^y\mathbf{E}_{u_0}^N$};  \node at (3.5,1) {$^y\mathbf{E}_{t}^N$};
     \node[lab] at (1,-0.7) {$5$};   \node[lab] at (3.5,-0.7) {$6$};
     \node[lab] at (5.9,3) {$25$}; \node[lab] at (5.9,1) {$25$}; 
     \end{scope}
@@ -2960,8 +3015,8 @@ from before into the respective block representations:
 \[
 \begin{aligned}
     \mathbf{s}_{u}^N 
-    &= \mathbf{E}_{u}^h (\mathbf{r}_g + \mathbb{V}_u \mathbf{u}^N_h)
-     = \mathbf{E}_{u}^h \mathbf{r}_g + \mathbf{E}_{u}^h \mathbb{V}_u \mathbf{u}^N_h = \\[10pt]
+    &= \mathbf{E}_{u}^h (\mathbf{r}_g + \mathbb{V}_u \mathbf{u}^N_0)
+     = \mathbf{E}_{u}^h \mathbf{r}_g + \mathbf{E}_{u}^h \mathbb{V}_u \mathbf{u}^N_0 = \\[10pt]
     &=
     \begin{bmatrix}
         \mathbf{E}_{u_x}^h \mathbf{r}_g^x \\[5pt]
@@ -2973,20 +3028,20 @@ from before into the respective block representations:
         \mathbf{0}         & \mathbf{E}_{u_y}^h
     \end{bmatrix}
     \begin{bmatrix}
-        \mathbb{V}_{u_h}^x & \mathbb{V}_{t}^x \\[5pt]
-        \mathbb{V}_{u_h}^y & \mathbb{V}_{t}^y
+        \mathbb{V}_{u_0}^x & \mathbb{V}_{t}^x \\[5pt]
+        \mathbb{V}_{u_0}^y & \mathbb{V}_{t}^y
     \end{bmatrix}
     \begin{bmatrix}
-        \mathbf{a}_{u_h} \\[5pt]
+        \mathbf{a}_{u_0} \\[5pt]
         \mathbf{a}_{t} 
     \end{bmatrix}
     =
     \begin{bmatrix}
         \mathbf{E}_{u_x}^h \mathbf{r}_g^x +
-        \mathbf{E}_{u_x}^h \mathbb{V}_{u_h}^x \mathbf{a}_{u_h} +
+        \mathbf{E}_{u_x}^h \mathbb{V}_{u_0}^x \mathbf{a}_{u_0} +
         \mathbf{E}_{u_x}^h \mathbb{V}_{t}^x   \mathbf{a}_{t} \\[5pt]
         \mathbf{E}_{u_y}^h \mathbf{r}_g^y +
-        \mathbf{E}_{u_y}^h \mathbb{V}_{u_h}^y \mathbf{a}_{u_h} +
+        \mathbf{E}_{u_y}^h \mathbb{V}_{u_0}^y \mathbf{a}_{u_0} +
         \mathbf{E}_{u_y}^h \mathbb{V}_{t}^y   \mathbf{a}_{t}
     \end{bmatrix} \in \mathbb{R}^{50}
 \end{aligned}
@@ -3010,11 +3065,11 @@ expression in full detail:
 \mathbf{s}_{u}^N =
 \begin{bmatrix}
     \mathbf{E}_{u_x}^h \mathbf{r}_g^x +
-    \mathbf{E}_{u_x}^h \mathbb{V}_{u_h}^x \mathbf{a}_{u_h} +
+    \mathbf{E}_{u_x}^h \mathbb{V}_{u_0}^x \mathbf{a}_{u_0} +
     \mathbf{E}_{u_x}^h \mathbb{V}_{t}^x   \mathbf{a}_{t} \\[5pt]
     \tikzmark{a1}\mathbf{E}_{u_y}^h \mathbf{r}_g^y\tikzmark{a2} +
-    \tikzmark{b1}\mathbf{E}_{u_y}^h \tikzmark{b3}\mathbb{V}_{u_h}^y\tikzmark{b2}
-      \mathbf{a}_{u_h}\tikzmark{b4} +
+    \tikzmark{b1}\mathbf{E}_{u_y}^h \tikzmark{b3}\mathbb{V}_{u_0}^y\tikzmark{b2}
+      \mathbf{a}_{u_0}\tikzmark{b4} +
     \tikzmark{c1}\mathbf{E}_{u_y}^h \tikzmark{c3}\mathbb{V}_{t}^y\tikzmark{c2}
       \mathbf{a}_{t}\tikzmark{c4}
 \end{bmatrix}
@@ -3027,7 +3082,7 @@ expression in full detail:
   \mybrace{c1}{c2}{20pt}{supremizer basis\\ selection \\ at sensor nodes}
   
   % Level 2: Snug 45pt depth
-  \mybrace{b3}{b4}{55pt}{selected basis weighing\\\& addition via mode\\coefficients $\mathbf{a}_{u_h}$}
+  \mybrace{b3}{b4}{55pt}{selected basis weighing\\\& addition via mode\\coefficients $\mathbf{a}_{u_0}$}
   \mybrace{c3}{c4}{55pt}{selected basis weighing\\\& addition via mode\\coefficients $\mathbf{a}_t$}
   
   % Level 3: Snug 75pt depth
@@ -3046,11 +3101,11 @@ expression in full detail:
 The annotations follow how the value at a sensor node is assembled. The selection
 matrix $\mathbf{E}^h_{u_y}$ reads off, from the lifting vector and from the two
 bases, only those entries that belong to the sensor nodes. The selected homogeneous basis
-modes $\mathbb{V}^y_{u_h}$ and supremizer basis modes $\mathbb{V}^y_t$ are then weighted
-by the coefficients $\mathbf{a}_{u_h}$ and $\mathbf{a}_t$ and summed, which gives
+modes $\mathbb{V}^y_{u_0}$ and supremizer basis modes $\mathbb{V}^y_t$ are then weighted
+by the coefficients $\mathbf{a}_{u_0}$ and $\mathbf{a}_t$ and summed, which gives
 the homogeneous part of the solution at the sensors. Adding the selected lifting
 $\mathbf{r}_g^y$ restores the full solution. This is exactly the reconstruction
-$\mathbf{u}^N = \mathbb{V}_{u_h}\mathbf{a}_{u_h} + \mathbb{V}_t\mathbf{a}_t + \mathbf{r}_g$, 
+$\mathbf{u}^N = \mathbb{V}_{u_0}\mathbf{a}_{u_0} + \mathbb{V}_t\mathbf{a}_t + \mathbf{r}_g$, 
 only evaluated at the sensor nodes instead of everywhere. Choosing $\mathbf{E}^h$ as the identity would return the
 entire field, so the extraction operators merely restrict the same formula to the
 rows of interest. What is interesting is that with only 25 sensors per component, the blocks are small 
@@ -3433,26 +3488,26 @@ practical use.
 };
 
 \node (err) [block, below=of solve] {
-    Estimating the error\\[3pt]
-    $\|\mathbf{u}^h(\boldsymbol{\mu}) - \left(\mathbb{V}_u\mathbf{u}^N(\boldsymbol{\mu}) + \mathbf{r}_g^h\right)\|$\\[3pt]
-    $\|\mathbf{p}^h(\boldsymbol{\mu}) - \mathbb{V}_p\mathbf{p}^N(\boldsymbol{\mu})\|$
+    Evaluating quantities of interest\\[4pt]
+    \begin{tabular}{@{}l@{\qquad}l@{}}
+        $\bullet\ \bar{p}_{\Omega_2}$ & $\bullet\ \bar{p}_{\Omega_3}$ \\[3pt]
+        $\bullet\ \left\|\bar{u}_{\Omega_1}\right\|_2$ & $\bullet\ \left\|\bar{u}_{\Omega_4}\right\|_2$ \\[3pt]
+        \multicolumn{2}{@{}l@{}}{$\bullet\ \left[\mathbf{s}_u \ s_p\right]$}
+    \end{tabular}
 };
 
 \node (rec) [block, below=1.2cm of err] {
-    Recovering\\[2pt]
-    $\mathbf{u}^h(\boldsymbol{\mu}) \approx \mathbb{V}_u\mathbf{u}^N(\boldsymbol{\mu}) + \mathbf{r}_g^h$
-    \\[3pt]
-    $\mathbf{p}^h(\boldsymbol{\mu}) \approx \mathbb{V}_p\mathbf{p}^N(\boldsymbol{\mu})$ \\[2pt]
+    Recovering\\[3pt]
+    $\mathbf{u}^h(\boldsymbol{\mu}) \approx \mathbb{V}_u\mathbf{u}^N(\boldsymbol{\mu}) + \mathbf{r}_g^h$\\[3pt]
+    $\mathbf{p}^h(\boldsymbol{\mu}) \approx \mathbb{V}_p\mathbf{p}^N(\boldsymbol{\mu})$\\[3pt]
     for visualization\\
     and post-processing
 };
 
-\node (eval) [block, below=0.5cm of rec, align=left] {
-    Evaluating\\
-    quantities of interest:\\
-    $\bullet$ $\bar{p}_{\Omega_2}$, \ \ \qquad $\bullet$ $\bar{p}_{\Omega_3}$,\\[3pt]
-    $\bullet$ $\left\|\bar{u}_{\Omega_1}\right\|_2$,\, \quad $\bullet$ $\left\|\bar{u}_{\Omega_4}\right\|_2$,\\[3pt]
-    $\bullet$ $\left[\mathbf{s}_u \ s_p\right]$.
+\node (eval) [block, below=of rec] {
+    Estimating the error\\[3pt]
+    $\|\mathbf{u}^h(\boldsymbol{\mu}) - \left(\mathbb{V}_u\mathbf{u}^N(\boldsymbol{\mu}) + \mathbf{r}_g^h\right)\|$\\[3pt]
+    $\|\mathbf{p}^h(\boldsymbol{\mu}) - \mathbb{V}_p\mathbf{p}^N(\boldsymbol{\mu})\|$
 };
 
 \begin{scope}[on background layer]
@@ -3471,10 +3526,10 @@ practical use.
 \draw [->] (ass) -- (solve);
 \draw [->] (solve) -- (err);
 
-\draw [->] (proj.east) -- ++(2,0) |- (ass.west);
+\draw [->] (proj.east) -- ++(1.55,0) |- (ass.west);
 
-\draw [->] (solve.west) -- ++(-0.55,0) coordinate (drop) |- (rec.west);
-\draw [->] (drop) |- (eval.west);
+\draw [->] (solve.west) -- (solve.west -| online.west) -- ++(-0.4,0) |- (rec.west);
+\draw [->] (rec) -- (eval);
 
 \end{tikzpicture}
 \end{center}
@@ -3501,39 +3556,57 @@ of predictive digital twins.
 \newpage
 \begin{thebibliography}{9}
 
+\bibitem{nsbook}
+Foias C, Manley O, Rosa R, Temam R. 
+\textit{Navier-Stokes Equations and Turbulence}. 
+Cambridge University Press; 2001.
+\url{https://doi.org/10.1017/CBO9780511546754}.
+
+\bibitem{boffi2013}
+Daniele Boffi, Franco Brezzi, and Michel Fortin.
+\textit{Mixed Finite Element Methods and Applications}.
+Springer, 2013.
+\url{https://doi.org/10.1007/978-3-642-36519-5}.
+
+\bibitem{bercovier1979}
+Michel Bercovier and Olivier Pironneau.
+\textit{Error estimates for finite element method solution of the Stokes problem in the primitive variables}.
+\textit{Numer. Math.} 33, 211--224 (1979).
+
 \bibitem{quarteroni2016}
 Alfio Quarteroni, Andrea Manzoni, and Federico Negri.
 \textit{Reduced Basis Methods for Partial Differential Equations: An Introduction}.
 UNITEXT - La Matematica per il 3+2, vol.~92.
 Springer International Publishing, 2016.
+\url{https://doi.org/10.1007/978-3-319-15431-2}.
 
 \bibitem{samoliuk2026}
 Oleksandr Samoliuk.
-``Finite-Element-Method-FEM-ROM-Reduced-Order-Modeling''.
+\textit{Finite-Element-Method-FEM-ROM-Reduced-Order-Modeling}.
 GitHub repository, 2026.
 \url{https://github.com/Japanese-Maple/Finite-Element-Method-FEM-ROM-Reduced-Order-Modeling}.
 Accessed: [01.11.2026].
 
-\bibitem{wikifem}
-Wikipedia contributors.
-``Finite element method''.
-In: Wikipedia, The Free Encyclopedia.
-\url{https://en.wikipedia.org/wiki/Finite_element_method}.
-Accessed: [05.03.2026].
+% \bibitem{wikifem}
+% Wikipedia contributors.
+% \textit{Finite element method}.
+% In: Wikipedia, The Free Encyclopedia.
+% \url{https://en.wikipedia.org/wiki/Finite_element_method}.
+% Accessed: [05.03.2026].
 
-\bibitem{wikisvd}
-Wikipedia contributors.
-``Singular value decomposition''.
-In: Wikipedia, The Free Encyclopedia.
-\url{https://en.wikipedia.org/wiki/Singular_value_decomposition}.
-Accessed: [13.07.2026].
+% \bibitem{wikisvd}
+% Wikipedia contributors.
+% \textit{Singular value decomposition}.
+% In: Wikipedia, The Free Encyclopedia.
+% \url{https://en.wikipedia.org/wiki/Singular_value_decomposition}.
+% Accessed: [13.07.2026].
 
-\bibitem{wikistokes}
-Wikipedia contributors.
-``Stokes flow''.
-In: Wikipedia, The Free Encyclopedia.
-\url{https://en.wikipedia.org/wiki/Stokes_flow}.
-Accessed: [21.01.2026].
+% \bibitem{wikistokes}
+% Wikipedia contributors.
+% \textit{Stokes flow}.
+% In: Wikipedia, The Free Encyclopedia.
+% \url{https://en.wikipedia.org/wiki/Stokes_flow}.
+% Accessed: [21.01.2026].
 
 \end{thebibliography}
 
